@@ -3,6 +3,21 @@ import sys;A_=sys.argv[1:]
 from title4 import *
 from title4 import hero,pet,group,wcol_,kit_hx,IR_
 import drake
+if A_[0]=='b':
+    # seen from behind, so the hair needs a back: rows of locks that overlap like shingles
+    _hx=named.G['headx']
+    def headx_(b,cls,sp,P,h,hair,C,tr,skin):
+        _hx(b,cls,sp,P,h,hair,C,tr,skin);n=named.CUR[0] or sp
+        L=dict(bel=(.2,.6,3),wyn=(.14,.34,2),vin=(.1,.7,3),mec=(.0,.3,2),coy=(.0,.26,2)).get(n)
+        if not L:return
+        hm=M0(HR[n],0,.75);RR=random.Random(len(n)+ord(n[0]))
+        for k in range(L[2]):
+            z0=L[0]-.2*k;m=7-k%2
+            for i in range(m):
+                a=-1.25+2.5*(i+.5*(k%2)+.25+RR.uniform(-.16,.16))/m;r0=math.sqrt(max(.05,.1849-z0*z0*.8));ln=(.36 if k<L[2]-1 else L[1]*.62)*RR.uniform(.75,1.3);x,y=math.sin(a),math.cos(a)
+                p0=h+V((x*r0*.96,y*r0*.96,z0));p1=h+V((x*(r0+.05),y*(r0+.05),z0-ln*.5));p2=h+V((x*r0*(.86 if k<L[2]-1 else .7),y*r0*(.98 if k<L[2]-1 else .86),z0-ln))
+                b.path([p0,p1,p2+V((RR.uniform(-.04,.04),0,0))],.135,.012,hm)
+    named.G['headx']=headx_
 which=A_[0];q=len(A_)>1
 import heroes;heroes.SLN=(-.12,-1,0)
 reset();setup(540 if q else 1080,1080 if q else 2160,24 if q else 72,False);b=B();st=['#3b3f5c','#454a6a','#333750','#4d5376']
@@ -38,10 +53,10 @@ if which=='b':
     for i in range(34):x=R.uniform(-5,5);z=R.uniform(1,12);y=R.uniform(0,9);b.ico((x,y,z),R.uniform(.025,.08),M(['#9fe0ff','#e8f8ff'][i%2],0,.2,16),(i,i,i))
     S=lambda y:.2*int((y+.2+5)/1.05)
     def put(n,x,y,yaw,k,w=0,**kw):hero(n,0,w,(x,y,S(y)),yaw,k,**kw)
-    put('bel',-1.75,-2.35,172,1.12);put('wyn',0,-3.3,186,1.16,w=1,r=(-.68,-.25,.86),d=(-.04,.14,1),l=(.56,-.45,.98));put('vin',1.8,-2.35,190,1.1)
+    put('bel',-1.8,-2.35,176,1.1,r=(-.52,-.36,1.02),d=(-.05,-.05,1));put('wyn',0,-3.3,186,1.16,w=1,r=(-.68,-.25,.86),d=(-.04,.14,1),l=(.56,-.45,.98));put('vin',1.8,-2.35,190,1.1)
     put('coy',-1.0,.35,170,1.1);put('mec',1.0,.35,192,1.12)
     light('AREA',(-5,-12,7),420,'#ffd0a0',4);light('AREA',(5,-10,6),240,'#ffb98a',4);light('AREA',(0,8.5,9.5),1500,'#58b4ff',4,(0,-3,1))
-    cam((0,-14.5,3.5),(0,0,4.35),lens=40)
+    cam((0,-14.5,3.4),(0,0,4.05),lens=40)
 else:
     wcol_('#1a2350',.5)
     b.box((0,10,-.3),(60,60,.3),M('#2a3a34',0,1),bev=0)
