@@ -1,7 +1,7 @@
 """Headgear and cloaks. h0-h4: the class's own hat, colored to match armor of that rarity. e1-e4: helmets you equip. c0-c4: cloaks."""
 import sys,os;sys.path.insert(0,'/home/claude/art')
 from legend import *
-CL={'cleric':'#f1ece0','druid':'#4f7a38','wizard':'#2f58b8','warlock':'#452a63','sorcerer':'#a3263a','knight':'#27519c','paladin':'#f2ead8','barbarian':'#7a4a2c','rogue':'#2d2f3d','ranger':'#3f6b3a','bard':'#b02c44','monk':'#e0862e','artificer':'#8a5a35','warden':'#5d7a3c'}
+CL={'cleric':'#f1ece0','druid':'#4f7a38','wizard':'#2f58b8','warlock':'#3a2a48','sorcerer':'#a3263a','knight':'#27519c','paladin':'#f2ead8','barbarian':'#7a4a2c','rogue':'#2d2f3d','ranger':'#3f6b3a','bard':'#b02c44','monk':'#e0862e','artificer':'#8a5a35','warden':'#5d7a3c'}
 LC={'plate':'#a3283a','leather':'#2c2d40','robe':'#26337c'}
 def head0(b,cls,P,t):
     k=ARM[cls];h=V((0,-.03,1.56));C=M0(CL[cls] if not t else LC[k] if t==4 else TR[t]['cl'],0,.75)
@@ -11,7 +11,11 @@ def head0(b,cls,P,t):
         b.path([h+V((0,-.2,.47)),h+V((0,0,.62)),h+V((0,.28,.6)),h+V((0,.52,.4)),h+V((0,.62,.1))],.11,.07,M0('#c8372d',0,.9))
     elif cls=='wizard':
         b.tor(h+V((0,.02,.2)),.45,.06,C,(-.08,0,0),sc=(1.15,1.1,.6));b.cone(h+V((0,.02,.16)),h+V((0,.12,.62)),.42,.23,C);b.cone(h+V((0,.12,.6)),h+V((.04,.36,.98)),.235,.1,C);b.cone(h+V((.04,.36,.97)),h+V((.1,.62,1.0)),.1,.02,C);b.tor(h+V((0,.04,.27)),.4,.04,M0('#f0c84a',.5,.4))
-    elif cls in('rogue','warlock'):b.shell(h+V((0,.03,.01)),.46,C,lambda v:v.z>-.75 and(v.y>-.55+.2*abs(v.z) or v.z>.66));b.cone(h+V((0,.3,.28)),h+V((0,.62,.3)),.24,.03,C)
+    elif cls=='warlock':
+        b.tor(h+V((0,0,.2)),.425,.03,S,(.12,0,0));IV=M0('#3a2740',0,.4);q=[h+V((.3,-.08,.28)),h+V((.46,-.1,.5)),h+V((.5,-.02,.74)),h+V((.4,.06,.92))];b.path(q,.095,.012,IV)
+        for i in range(3):b.tor(q[0].lerp(q[1],.2+.35*i),.085-.012*i,.014,Gd,dirz=q[1]-q[0])
+        b.ico(h+V((0,-.43,.19)),.05,M0('#b56bff',0,.2,4))
+    elif cls=='rogue':b.shell(h+V((0,.03,.01)),.46,C,lambda v:v.z>-.75 and(v.y>-.55+.2*abs(v.z) or v.z>.66));b.cone(h+V((0,.3,.28)),h+V((0,.62,.3)),.24,.03,C)
     elif cls=='cleric':b.shell(h,.43,M0('#f7f2e6',0,.8),lambda v:v.z>-.6 and(v.y>-.2 or v.z>.55));b.tor(h+V((0,0,.2)),.42,.035,Gd,(.15,0,0));b.tor(h+V((0,.12,.62)),.26,.025,M0('#ffe28a',0,.3,4))
     elif cls=='bard':b.ball(h+V((.05,.03,.36)),(.48,.46,.13),M0('#8c1f38',0,.8) if not t else C,(-.1,.2,0));b.tor(h+V((.02,.02,.28)),.4,.035,Gd,(-.1,.15,0));b.path([h+V((.35,.1,.4)),h+V((.5,.3,.7)),h+V((.45,.6,.8)),h+V((.35,.8,.65))],.08,.02,M0('#f3f0e0',0,.9))
     elif cls=='artificer':
@@ -95,7 +99,7 @@ def helm(b,kind,t,k=0):
                 a=i*.785+.2;r=.37;z=.52;H_=.2+.09*((i*3)%4)/3;p=o(r*math.cos(a),.02+r*math.sin(a),z);b.cone(p,p+V((0,0,H_)),.052,.046,Wx);b.ball(p+V((.04*math.cos(a),.04*math.sin(a),H_*.6)),(.02,.02,.06),Wx);w=.025*math.sin(i*2+k*1.7);b.ball(p+V((0,0,H_+.07)),(.042,.042,.085),E_('#ffb52e',7));b.cone(p+V((0,0,H_+.1)),p+V((w,.03,H_+.23)),.034,0,E_('#ff8a22',6),seg=8)
             b.ico(o(0,-.47,.22),.085,E_('#ff8a22',5))
 def cloak(b,cls,P,t,k):
-    robe=cls in('cleric','druid','wizard','warlock','sorcerer');f=.12+P['lean']*.6;sw=[0,.13,.18,.21,.17,.12,.17,.21,.18,.02,.08,.2,.16,.08,.03,.02,.12,.1,.04,-.04][k];f+=sw;e=.1 if robe else 0
+    robe=cls in('cleric','druid','wizard','sorcerer');f=.12+P['lean']*.6;sw=[0,.13,.18,.21,.17,.12,.17,.21,.18,.02,.08,.2,.16,.08,.03,.02,.12,.1,.04,-.04][k];f+=sw;e=.1 if robe else 0
     def cl_(m,w=1,th=.03,z0=.18,up=0):
         R_=((.9,0,1.18),(1.1,.6,.85),(1.35,1.1,.5),(1.55,1.8,z0));b.sheet([[(x*w_*w,.24+up+e*min(1,kk)+f*kk+.04*math.sin(x*9+k*1.3),z) for x in(-.34,-.17,0,.17,.34)] for w_,kk,z in R_],m,th)
     edge=lambda x,kk=1.8,w_=1.55,w=1:V((x*w_*w,.24+e+f*kk+.04*math.sin(x*9+k*1.3),0))

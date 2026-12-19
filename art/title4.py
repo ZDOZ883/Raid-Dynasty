@@ -46,13 +46,17 @@ def wcol_(c,e):
 from kit import hx as kit_hx,cam,light
 def pet(n,loc,yaw,k):return group(lambda:CO.pose(n,0,0),loc,yaw,k)
 if __name__=='__main__':
-    q=len(q_)>0;reset();setup(540 if q else 1080,1080 if q else 2160,20 if q else 72,False);scene()
-    group(lambda:CO.pose('dragon',1,0),(-.35,10.2,1.0),-16,2.25)
+    q=len(q_)>0;import heroes;heroes.SLN=(-.12,-1,0)
+    reset();setup(540 if q else 1080,1080 if q else 2160,20 if q else 72,False);scene()
     st=['#3f4462','#4a5072','#383d58']
     b=B()
     for k,(y,z) in enumerate(((-.9,.62),(-.3,1.24),(.3,1.86))):
         for i in range(6):b.box((-3.75+i*1.5,y+3,z/2-.02),(1.46,6,z),M(st[(i+k)%3],0,.8),bev=.05)
     for x in(-2.75,2.75):b.box((x,-1.15,.3),(.55,.55,.6),M('#565d80',0,.8),bev=.06);b.cone((x,-1.15,.6),(x,-1.15,.95),.2,.34,M('#3a3436',.7,.5));b.ball((x,-1.15,1.08),(.22,.22,.22),M('#ff8a2a',0,.3,10));b.cone((x,-1.15,1.12),(x+.05,-1.15,1.66),.2,.005,M('#ffb040',0,.3,16));b.cone((x-.1,-1.2,1.08),(x-.2,-1.2,1.4),.12,.005,M('#ff9a30',0,.3,14));b.cone((x+.12,-1.2,1.08),(x+.22,-1.2,1.34),.1,.005,M('#ffd070',0,.3,18));light('POINT',(x*.86,-1.9,1.5),70,'#ff9a48',.3)
-    hero('bel',0,0,(-1.05,-2.7,0),10,1.16);hero('vin',0,0,(1.05,-2.65,0),-12,1.12);hero('coy',0,0,(-1.95,.75,1.86),18,1.12);hero('mec',0,0,(1.9,.75,1.86),-16,1.14);pet('cwolf',(.2,-4.7,0),-14,.78)
+    import drake;drake.dragon_(b)
+    hero('bel',0,0,(-1.84,-2.1,0),18,1.06,l=(.3,-.34,.66));hero('vin',0,0,(1.82,-2.2,0),-14,1.06)
+    hero('coy',0,0,(-1.98,.6,1.86),16,1.12,r=(-.52,-.42,.82),d=(-.42,-.3,.86),l=(.5,-.42,.8),ld=(.42,-.3,.86))
+    hero('mec',0,0,(1.95,.6,1.86),-14,1.14,r=(-.46,-.3,.72),l=(.56,-.36,.86),bu=(.28,-.1,1),bf=(.25,-1,0))
+    hero('wyn',0,1,(.07,-3.5,0),2,1.1,r=(-.68,-.25,.86),d=(-.04,.14,1),l=(.56,-.45,.98))
     light('AREA',(-4,-10,6.5),760,'#ffe0c0',3.4);light('AREA',(5,-8,3.5),260,'#ffb98a',3);light('AREA',(0,9.2,9.5),900,'#58b4ff',3,(0,-1,1));light('POINT',(0,6.5,2.0),260,'#4aa0ff',1.2)
     cam((0,-15.5,2.5),(0,0,3.05),lens=43);sc=bpy.context.scene;sc.view_settings.exposure=.25;sc.render.threads_mode='AUTO';render('/tmp/t/title.png');print('TITLEOK')

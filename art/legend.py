@@ -146,7 +146,7 @@ def lshield(b,c,w,cls):
 def lweap(cls,w,P,k):
     b=rig(P);R=V(P['r']);L=V(P['l']);D=V(P['d']).normalized();LD=V(P.get('ld') or D).normalized();hid=P.get('hide');lit=P['lit']
     # off-hand pieces come from the stock rig in this item's colors, the weapon itself is replaced
-    keep=TR[4];TR[4]=LG[w];skin_(4);TR[4]=keep;old={n:G[n] for n in('sword','axe','hammer','mace','staff','spear','wand','cannon','bow','lute')};no=lambda*a,**q:None
+    keep=TR[4];TR[4]=LG[w];skin_(4);TR[4]=keep;old={n:G[n] for n in('sword','slab','axe','hammer','mace','staff','spear','wand','cannon','bow','lute')};no=lambda*a,**q:None
     for n in old:
         if not(n=='lute' and w=='bow'):G[n]=no
     try:G['arms'](b,cls,w,P,R,L,D)

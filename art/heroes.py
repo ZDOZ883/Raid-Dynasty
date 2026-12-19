@@ -7,6 +7,23 @@ def sword(b,h,d,L=1.0,blade=None,w=.11):
     h=V(h);d=V(d).normalized();b.cone(h-d*.14,h+d*.1,.04,.04,M('#5a2f1b'));b.ball(h-d*.17,.06,GOLD())
     side=d.cross(V((1,0,0)));b.box(h+d*.12,(.34,.08,.06),GOLD(),dirz=d)
     b.box(h+d*(.14+L/2),(w,.035,L),blade or STEEL(),dirz=d,bev=.015);b.cone(h+d*(.14+L),h+d*(.14+L+.14),w*.62,0,blade or STEEL(),seg=4,smooth=False)
+SLN=(-1,-.35,0)
+def slabq(d):
+    """turns the flat of a wide blade toward the side it is seen from"""
+    d=V(d).normalized();n=V(SLN);n=n-d*n.dot(d)
+    if n.length<.25:n=V((0,0,1))-d*d.z
+    n.normalize();x=n.cross(d).normalized();return Matrix((x,n,d)).transposed().to_quaternion().to_euler(),x,n
+def slab(b,h,d,L=1.22,t=0,w=.36):
+    """a black blade as wide as a door, older than the man who carries it"""
+    h=V(h);d=V(d).normalized();e,x,n=slabq(d);BK=M('#1d1a22',.55,.42);ED=STEEL();RN=M('#ff4a3a',0,.3,5) if t<3 else M('#ff7a3a',0,.3,8)
+    b.cone(h-d*.26,h+d*.12,.045,.045,M('#5a2f1b'));b.ball(h-d*.29,.07,GOLD())
+    for i in range(3):b.tor(h-d*(.2-.07*i),.048,.012,M('#7a4a26'),dirz=d)
+    b.box(h+d*.15,(w*1.28,.12,.09),GOLD(),rot=e,bev=.03);b.box(h+d*(.2+L*.46),(w,.07,L*.92),BK,rot=e,bev=.02)
+    # the edge, ground bright, with bites taken out of it
+    for s in(-1,1):b.box(h+d*(.2+L*.46)+x*s*w*.5,(.05,.045,L*.9),ED,rot=e,bev=.015)
+    p=h+d*(.2+L*.92);b.sheet([[p-x*w*.5,p,p+x*w*.5],[p+x*w*(-.18)+d*.12,p+x*w*.04+d*.16,p+x*w*.4+d*.1],[p+x*w*.1+d*.25,p+x*w*.12+d*.26,p+x*w*.14+d*.25]],BK,.07)
+    # the red line down the middle, broken in three
+    for a,c in((.3,.24),(.6,.2),(.86,.14)):b.box(h+d*(.2+a*L*.92),(.035,.084,c*L),RN,rot=e,bev=0)
 def axe(b,h,d):
     h=V(h);d=V(d).normalized();b.cone(h-d*.45,h+d*.95,.045,.045,M(WOOD));n=V((0,-1,0)) if abs(d.y)<.8 else V((0,0,-1));n=(n-d*n.dot(d)).normalized()
     for s in (1,-1):
@@ -49,8 +66,8 @@ POSE={'idle':dict(r=(-.56,-.22,.82),l=(.54,-.24,.82),d=(.0,-.35,1),lean=0,hop=0,
  'hit':dict(r=(-.3,-.72,1.0),l=(.5,.12,.85),d=(.1,-1,.02),lean=.3,hop=.04,step=.3)}
 def hero(cls,sp,pose,yaw=50):
     b=B();P=POSE[pose];skin=M(SK[sp],0,.6);hair=M(HR[sp],0,.7);s=SC[sp];R=V(P['r']);L=V(P['l']);D=V(P['d'])
-    robe={'cleric':'#f1ece0','druid':'#4f7a38','wizard':'#2f58b8','warlock':'#452a63','sorcerer':'#a3263a'}.get(cls)
-    cloth={'knight':'#27519c','paladin':'#f2ead8','barbarian':'#7a4a2c','rogue':'#2d2f3d','ranger':'#3f6b3a','bard':'#b02c44','monk':'#e0862e','artificer':'#8a5a35','warden':'#5d7a3c'}.get(cls,robe);tr={'cleric':'#2aa39a','druid':'#c99a3b','wizard':'#f0c84a','warlock':'#8dff5a','sorcerer':'#ffb02e','monk':'#f2ead8'}.get(cls,'#e3aa3c')
+    robe={'cleric':'#f1ece0','druid':'#4f7a38','wizard':'#2f58b8','sorcerer':'#a3263a'}.get(cls)
+    cloth={'knight':'#27519c','paladin':'#f2ead8','barbarian':'#7a4a2c','rogue':'#2d2f3d','ranger':'#3f6b3a','bard':'#b02c44','monk':'#e0862e','artificer':'#8a5a35','warden':'#5d7a3c','warlock':'#3a2a48'}.get(cls,robe);tr={'cleric':'#2aa39a','druid':'#c99a3b','wizard':'#f0c84a','warlock':'#b56bff','sorcerer':'#ffb02e','monk':'#f2ead8'}.get(cls,'#e3aa3c')
     plate=cls in('knight','paladin','warden');C=M(cloth,0,.75);ar=STEEL() if cls=='knight' else GOLD() if cls=='paladin' else M('#9c8a4a',.75,.38) if cls=='warden' else C
     ranged=cls=='ranger';caster=robe is not None
     if caster and cls!='cleric':
@@ -64,7 +81,7 @@ def hero(cls,sp,pose,yaw=50):
     if cls=='artificer':L=V({'idle':(.3,-.5,.85),'wind':(.2,-.7,1.05),'hit':(.2,-.62,1.08)}[pose])
     if cls=='warden':D=V({'idle':(0,-.12,1),'wind':(0,-.9,.25),'hit':(.12,-1,.02)}[pose]);R=V({'idle':(-.58,-.2,.95),'wind':(-.62,.25,1.15),'hit':(-.32,-.6,1.05)}[pose])
     if cls in('barbarian',) and pose!='idle':L=R+V((.18,0,-.05))-D.normalized()*.25
-    st=P['step']*(.3 if robe else 1);boot=DARK() if plate else M('#4a2d1c')
+    st=P['step']*(.3 if robe else 1);boot=DARK() if plate else M('#1c181a') if cls=='warlock' else M('#4a2d1c')
     # legs
     for x,y in((-.2,-st),(.2,st*.7)) if not robe else((-.16,-.2-st),(.16,-.2)):
         if not robe:b.limb((x,0,.55),(x,y,.14),.15,.12,(DARK() if plate else M({'rogue':'#23242f','ranger':'#6b4a2c','bard':'#e8dcc0','barbarian':SK[sp]}.get(cls,'#4a3a30'))));b.ball((x,y-.07,.1),(.15,.22,.11),boot)

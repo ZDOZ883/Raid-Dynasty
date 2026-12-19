@@ -6,18 +6,25 @@ import anim
 from anim import WP,frames0
 import ik as IK
 from mathutils import Euler,Matrix
-ROBE=('cleric','druid','wizard','warlock','sorcerer');PL=('knight','paladin','warden')
+ROBE=('cleric','druid','wizard','sorcerer');PL=('knight','paladin','warden')
 nz=lambda v:v/max(1e-9,np.linalg.norm(v))
 def ell(p,c,r):q=(p-c)/r;k0=np.linalg.norm(q,axis=1);k1=np.linalg.norm(q/r,axis=1);return k0*(k0-1)/np.maximum(k1,1e-6)
 def cap(p,a,b,r):ab=b-a;t=np.clip(((p-a)@ab)/max(1e-9,ab@ab),0,1);return np.linalg.norm(p-(a+t[:,None]*ab),axis=1)-r
 A=lambda*x:np.array(x,float)
 def seg(a,b,ra,rb,n):t=np.linspace(0,1,n);return a+(b-a)*t[:,None],ra+(rb-ra)*t
-def two(cls,w):return w=='greatsword' or w=='axe' and cls=='barbarian'
+def two(cls,w):return w=='greatsword' and cls!='warlock' or w=='axe' and cls=='barbarian'
+def slx(d):
+    n=A(-1,-.35,0);n=n-d*(n@d)
+    if np.linalg.norm(n)<.25:n=A(0,0,1)-d*d[2]
+    return np.cross(nz(n),d)
 def build(cls,w,P,q):
     """sample points with a thickness: weapon (own hand excluded) and what else is carried"""
     R,L,D,LD,BU,BF=q['r'],q['l'],nz(q['d']),nz(q['ld']),q['bu'],q['bf'];W=[];hid=P.get('hide')
     def s(a,b,ra,rb=None,n=9,g='w',own=0):W.append((*seg(a,b,ra,ra if rb is None else rb,n),g,own))
-    ln={'sword':1.22 if cls!='rogue' else 1.27,'greatsword':1.5}.get(w)
+    if w=='greatsword' and cls=='warlock':
+        for z in(-.17,0,.17):s(R+D*.18+slx(D)*z,R+D*1.42+slx(D)*z,.04,n=10)
+        s(R-D*.3,R-D*.1,.05,n=2)
+    ln={'sword':1.22 if cls!='rogue' else 1.27,'greatsword':None if cls=='warlock' else 1.5}.get(w)
     if ln and not(hid and w=='sword'):s(R+D*.16,R+D*ln,.05,.03,14);s(R-D*.17,R-D*.1,.05,n=2)
     if w=='hammer' and not hid:s(R+D*.15,R+D*.6,.05);s(R+D*.66,R+D*.92,.23,n=4);s(R-D*.3,R-D*.14,.05,n=3)
     if w=='mace':s(R+D*.15,R+D*.5,.05);s(R+D*.55,R+D*.66,.22,n=2)
@@ -39,7 +46,8 @@ def build(cls,w,P,q):
     if cls in PL and w!='greatsword':sh=L+A(.02,-.16,0)
     if sh is not None:
         wx,wz=(.31,.41) if cls=='knight' else(.4,.4);g=[sh+A(x*wx,.03,z*wz) for x in(-1,-.5,0,.5,1) for z in(-1,-.5,0,.5,1) if cls=='knight' or x*x+z*z<1.3];W.append((np.array(g),np.full(len(g),.05),'v',0))
-    if cls=='warlock' or cls=='wizard' and w=='wand':c=L+A(.02,-.1,.22);W.append((np.array([c+A(x,0,z) for x in(-.26,0,.26) for z in(-.14,.05,.24)]),np.full(9,.05),'v',0))
+    if cls=='warlock':W.append((np.array([L+A(0,-.08,0),L+A(0,-.26,0),L+A(0,-.42,0)]),A(.22,.2,.15),'v',0))
+    if cls=='wizard' and w=='wand':c=L+A(.02,-.1,.22);W.append((np.array([c+A(x,0,z) for x in(-.26,0,.26) for z in(-.14,.05,.24)]),np.full(9,.05),'v',0))
     if cls=='cleric' and w=='mace':c=L+A(0,-.08,.1);W.append((np.array([c+A(x,0,z) for x in(-.17,0,.17) for z in(-.2,0,.2)]),np.full(9,.05),'v',0))
     if cls=='sorcerer':W.append((np.array([L+A(0,-.06,.2)]),A(.12),'v',0))
     return W,sh

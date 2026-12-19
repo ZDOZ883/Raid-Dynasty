@@ -9,7 +9,7 @@ a=f.index("    if caster and cls!='cleric':");z=f.index("    st=P['step']*");f=f
 # legs by stance
 a=f.index("    for x,y in((-.2,-st)");z=f.index("    piv=bpy.data");f=f[:a]+"""    lg=P['leg']
     LG={'std':((-.2,-st,0),(.2,st*.7,0)),'wide':((-.34,-st,0),(.34,st*.6,0)),'kneel':((-.2,-.34,0),(.24,.3,0)),'kick':((-.16,-.86,.95),(.18,.08,0)),'tuck':((-.2,-.16,.2),(.2,.12,.26)),'up':((-.2,0,0),(.24,-.42,.34))}.get(lg)
-    lm=DARK() if plate else M({'rogue':'#23242f','ranger':'#6b4a2c','bard':'#e8dcc0','barbarian':SK[sp]}.get(cls,'#4a3a30'))
+    lm=DARK() if plate else M({'rogue':'#23242f','ranger':'#6b4a2c','bard':'#e8dcc0','barbarian':SK[sp],'warlock':'#17151b'}.get(cls,'#4a3a30'))
     if robe:
         for x,y in((-.16,-.2-st),(.16,-.2+st*.4)):b.ball((x,y-.07,.1),(.15,.22,.11),boot)
     else:
@@ -59,8 +59,9 @@ def cannon(b,c,lit):b.box(c,(.16,.5,.2),M('#7a4a26'),bev=.04);b.cone(c+V((0,-.2,
 ORB=dict(wizard='#59c2ff',druid='#8dff5a',cleric='#ffe28a',warlock='#8dff5a',sorcerer='#ffb02e',monk=None)
 def arms(b,cls,w,P,R,L,D):
     lit=P['lit'];hid=P.get('hide');D=V(D).normalized();LD=V(P.get('ld') or D)
-    if w=='sword' and not hid:sword(b,R,D,.95 if cls!='rogue' else 1.0,w=.11 if cls!='rogue' else .06,blade=M('#ffe9a8',.2,.3,1) if cls=='paladin' and lit>5 else None)
-    if w=='greatsword':sword(b,R,D,1.25,w=.2)
+    if w=='sword' and not hid:sword(b,R,D,.95 if cls!='rogue' else 1.0,w=.11 if cls!='rogue' else .06,blade=M('#ffe9a8',.2,.3,1) if cls=='paladin' and lit>5 else M('#4a3570',.75,.25,0) if cls=='warlock' else None)
+    if w=='greatsword' and cls=='warlock':slab(b,R,D)
+    elif w=='greatsword':sword(b,R,D,1.25,w=.2)
     if w=='hammer' and not hid:hammer(b,R,D)
     if w=='mace':mace(b,R,D)
     if w=='axe':axe(b,R,D)
@@ -78,7 +79,7 @@ def arms(b,cls,w,P,R,L,D):
     if cls=='warden':wshield(b,L+V((.02,-.16,0)))
     if cls=='cleric' and w=='mace':
         c=L+V((0,-.08,.1));b.box(c,(.34,.1,.42),M('#2aa39a',0,.5),rot=(-.3,0,0));b.box(c+V((0,-.06,0)),(.06,.04,.26),GOLD(),rot=(-.3,0,0));b.box(c+V((0,-.06,.03)),(.18,.04,.06),GOLD(),rot=(-.3,0,0))
-    if cls=='warlock' or cls=='wizard' and w=='wand':book(b,L+V((.02,-.1,.22)),'#2a1a35' if cls=='warlock' else '#27407f')
+    if cls=='wizard' and w=='wand':book(b,L+V((.02,-.1,.22)),'#27407f')
     if cls=='ranger':
         b.cone((-.12,.3,.75),(-.3,.36,1.35),.12,.14,M('#6b3f22'))
         for i in range(4):
@@ -92,6 +93,8 @@ def arc(b,c,d0,d1,r0,r1,col,al=.75):
     c=V(c);d0=V(d0).normalized();d1=V(d1).normalized();rows=[]
     for k in range(13):
         t=k/12;d=d0.slerp(d1,t) if d0.dot(d1)>-.98 else d0;w=t**.7;ro=r1;ri_=r1-(r1-r0)*w;rows.append([c+d*ri_,c+d*((ri_+ro)/2),c+d*(ro+.02)])
+    if col=='#black':
+        b.sheet(rows,M('#0c0812',0,.9,0,.92),.012).visible_shadow=False;e=[(r[2],r[2]+(r[2]-c)*.035*min(1,6*k/12)) for k,r in enumerate(rows)];b.sheet(e,G_('#ff3a30',1),.02).visible_shadow=False;return
     o=b.sheet(rows,G_(col,al),.012);o.visible_shadow=False
 def ring(b,l,r,col,n=(0,0,1),th=.03,al=.85):b.tor(l,r,th,G_(col,al),dirz=n).visible_shadow=False
 def spark(b,l,s,col,n=7):
@@ -198,8 +201,17 @@ A['warden','spear']=[K((-.6,.15,1.1),(.12,-1,.1),(.3,-.65,1.0),lean=.06,tw=-12,s
 A['warden','axe']=[K((-.6,.1,1.0),(-.2,.3,1),(.25,-.6,1.05),lean=.08,tw=-25,step=.15),K((-.65,.3,1.3),(-.3,.8,.6),(.05,-.95,1.1),lean=.2,tw=-50,step=.3,fx=[('spark',(.05,-1.3,1.1),.3,LF)]),K((-.45,-.1,1.8),(0,.4,1),(.4,-.5,1.0),lean=-.02,tw=-5,step=.25),
  K((-.2,-.8,.95),(.1,-1,-.15),(.5,0,.9),lean=.34,tw=30,step=.4,leg='wide',fx=[('arc',(-.2,-.2,1.25),(0,.4,1),(.1,-1,-.15),.6,1.4,'#c8e05a'),('spikes',(0,-1.7,0),6,'#5f8a3a',.4)]),K((-.18,-.76,.8),(.1,-1,-.3),(.5,0,.9),lean=.36,tw=32,step=.38,leg='wide'),K((-.55,-.2,.85),(0,-.1,1),(.5,-.3,.88),lean=.05,tw=5)]
 # ---------- signature moves: four frames per class ----------
+
+VI='#ff4a3a';BLK='#black'
+# he keeps the blade low and wide of his own face, and the claw is never folded across him
+IDLE['pact']=K((-.6,-.2,.84),(-.3,-.95,-.16),(.62,-.28,.98))
+A['warlock','sword']=A['warlock','greatsword']=[K((-.6,-.15,1.05),(-.85,-.4,.3),(.62,-.25,1.05),tw=-14,lean=.04),K((-.6,.1,1.45),(-.3,.42,1),(.6,-.5,1.1),lean=-.1,tw=-34,step=.12),
+ K((-.38,-.74,1.12),(-.35,-.93,.05),(.7,-.05,1.05),lean=.2,tw=14,step=.36,fx=[('arc',(-.2,-.1,1.15),(-.8,.1,.8),(-.35,-.95,.1),.7,1.5,BLK)]),
+ K((.08,-.74,.9),(.85,-.6,-.12),(.8,-.05,1.15),lean=.22,tw=30,step=.42,fx=[('arc',(0,-.2,1.05),(-.6,-.85,.2),(.85,-.6,-.1),.7,1.6,BLK)]),
+ K((-.6,-.02,.86),(-.8,-.5,-.1),(.2,-.98,1.12),lean=.26,tw=-26,step=.4,lit=9,fx=[('arc',(.25,-.2,1.2),(.7,-.5,.9),(-.2,-.98,.1),.75,1.45,BLK),('spark',(.1,-1.5,1.1),.34,VI)]),K((-.6,-.15,.86),(-.5,-.85,-.1),(.5,-.6,1.0),lean=.1,tw=-8,step=.2)]
+
 def sig(cls,w):
-    t=lambda r,d,l=(.54,-.24,.82),**k:K(r,d,l if w not in('greatsword',) else two(r,d),**k)
+    t=lambda r,d,l=(.54,-.24,.82),**k:K(r,d,l if w!='greatsword' or cls=='warlock' else two(r,d),**k)
     return{
  'knight':[t((-.5,0,1.0),(0,0,1),(.3,-.7,1.0),lean=.1,tw=-15),t((-.55,.1,1.1),(0,.1,1),(.05,-1.0,1.1),lean=.22,tw=-35,step=.3,leg='wide',fx=[('glyph',(.05,-1.25,1.05),.5,'#8fc0ff')]),t((-.55,.1,1.1),(0,.1,1),(.05,-1.0,1.1),lean=.24,tw=-35,step=.34,leg='wide',fx=[('ring',(.05,-1.3,1.05),.75,'#8fc0ff',(0,-1,0),.05),('ring',(.05,-1.2,1.05),.5,'#8fc0ff',(0,-1,0)),('gring',(0,-.2,.05),1.0,'#8fc0ff')]),t((-.5,-.1,1.0),(0,0,1),(.3,-.7,1.0),lean=.1,tw=-15,step=.15,fx=[('ring',(.05,-1.3,1.05),.95,'#8fc0ff',(0,-1,0),.02,.4)])],
  'paladin':[t((-.4,-.4,.9),(0,-.1,1),(.3,-.55,1.0),leg='kneel',hop=-.14,lean=.1),t((-.35,-.45,1.0),(0,-.1,1),(.2,-.8,1.3),leg='kneel',hop=-.12,lean=.05,lit=8,fx=[('spark',(.1,-1.0,1.55),.35,GD)]),t((-.45,-.2,1.3),(0,0,1),(.15,-.7,1.8),lean=-.12,lit=9,fx=[('gcolumn',(0,0,0),.75,2.6,GD),('spark',(.1,-.8,2.2),.45,GD),('gring',(0,0,.05),.85,GD)]),t((-.5,-.2,1.0),(0,-.2,1),(.3,-.55,1.3),lit=5,fx=[('gring',(0,0,.05),1.1,GD,(0,0,1),.02,.45)])],
@@ -209,14 +221,15 @@ def sig(cls,w):
  'rogue':[t((-.4,-.3,.8),(.2,-.9,.3),(.4,-.3,.8),lean=.45,step=.2,hop=-.16,ld=(-.2,-.9,.3)),t((-.4,-.3,.8),(.2,-.9,.3),(.4,-.3,.8),lean=.4,step=.2,hop=-.1,ld=(-.2,-.9,.3),fx=[('gsmoke',(0,0,.5),1.1,12,'#6a5a80')]),t((-.15,-.95,1.2),(.1,-1,-.1),(.15,-.95,1.2),lean=.45,step=.5,hop=.2,leg='tuck',ld=(-.1,-1,-.1),fx=[('arc',(0,-.4,1.2),(-.8,-.5,.8),(.6,-.9,-.5),.7,1.5,'#c9a0ff'),('arc',(0,-.4,1.2),(.8,-.5,.8),(-.6,-.9,-.5),.7,1.5,'#c9a0ff'),('spark',(0,-1.5,1.15),.5,'#c9a0ff')]),t((-.45,-.5,.8),(-.5,-.8,-.2),(.45,-.5,.8),lean=.3,step=.35,leg='kneel',hop=-.12,ld=(.5,-.8,-.2))],
  'ranger':[t((-.3,-.1,1.1),(0,-.8,.6),(.25,-.6,1.0),leg='kneel',hop=-.14,bu=(0,.3,1),bf=(0,-1,.4)),t((-.25,.05,1.0),(0,-.7,.8),(.12,-.65,1.55),leg='kneel',hop=-.14,lean=-.2,pull=1,bu=(0,.6,.8),bf=(0,-.8,.7),lit=7,fx=[('gring',(0,0,.05),.6,'#c8e05a')]),t((-.5,.2,.95),(0,-.7,.8),(.12,-.7,1.6),leg='kneel',hop=-.14,lean=-.2,hide=1,bu=(0,.6,.8),bf=(0,-.8,.7),fx=[('bolt',(.1,-.9,1.9),(.0,-1.3,2.9),'#fff3d8',.02,1),('bolt',(.1,-.9,1.9),(-.4,-1.2,2.8),'#fff3d8',.02,1),('bolt',(.1,-.9,1.9),(.5,-1.2,2.8),'#fff3d8',.02,1),('spark',(.1,-.95,2.0),.35,'#c8e05a'),('gring',(0,0,.05),.9,'#c8e05a')]),t((-.45,0,.9),(0,-.4,1),(.3,-.55,1.1),bu=(0,-.2,1))],
  'wizard':[t((-.55,-.2,1.2),(0,0,1),(.5,-.3,1.2)),t((-.5,-.05,1.7),(0,.05,1),(.55,-.05,1.75),lean=-.16,hop=.14,lit=7,fx=[('glyph',(0,0,2.75),.55,BL,(0,0,1)),('gring',(0,0,-.1),.6,BL)]),t((-.5,-.1,1.85),(0,0,1),(.55,-.1,1.9),lean=-.2,hop=.26,lit=9,fx=[('glyph',(0,0,2.7),.85,BL,(0,0,1)),('spark',(0,-.1,2.55),.6,BL,9),('gglyph',(0,0,.04),.9,BL,(0,0,1)),('bolt',(.5,-.1,2.1),(0,-.1,2.6),BL,.03,2)]),t((-.3,-.8,1.1),(.05,-1,.2),(.3,-.8,1.1),lean=.3,step=.2,lit=8,fx=[('spark',(0,-1.6,1.1),.5,BL)])],
- 'warlock':[t((-.6,-.2,1.1),(0,0,1),(.4,-.6,1.2),hop=.1),t((-.65,0,1.5),(-.15,0,1),(.5,-.5,1.6),lean=-.1,hop=.26,lit=7,fx=[('gglyph',(0,0,-.2),.75,LF,(0,0,1))]),t((-.6,-.5,1.5),(0,-.2,1),(.3,-.95,1.4),lean=.1,hop=.34,lit=9,fx=[('gglyph',(0,0,-.3),1.0,LF,(0,0,1)),('bolt',(.2,-1.1,1.4),(.6,-1.9,1.9),LF,.05,2),('bolt',(.2,-1.1,1.4),(0,-2.0,1.4),LF,.06,3),('bolt',(.2,-1.1,1.4),(.3,-1.9,.8),LF,.05,4),('spark',(.2,-1.15,1.4),.45,LF)]),t((-.55,-.2,1.2),(0,0,1),(.35,-.3,1.2),lean=-.06,hop=.14,lit=7,fx=[('spark',(.1,-.5,1.2),.4,LF),('ring',(0,-.4,1.1),.5,LF,(0,-1,0),.02,.5)])],
+ 'warlock':[t((-.6,-.12,.86),(-.7,-.65,-.1),(.64,-.2,1.2),lean=.08,lit=5,wing=.35),t((-.62,.0,.86),(-.85,-.4,-.1),(.72,-.1,1.8),lean=-.14,tw=-10,hop=.1,wing=.8,lit=8,fx=[('gglyph',(0,0,.04),.85,VI,(0,0,1)),('spark',(.74,-.2,2.15),.4,VI)]),t((-.62,.02,.86),(-.85,-.4,-.05),(.2,-1.0,1.25),lean=.3,tw=-30,step=.5,leg='wide',wing=1,lit=9,fx=[('arc',(.25,-.2,1.3),(.7,-.2,1.2),(-.1,-1,-.2),.8,1.9,BLK),('gglyph',(0,-.3,.04),1.1,VI,(0,0,1)),('spark',(.05,-1.7,1.0),.55,VI)]),t((-.6,-.05,.86),(-.8,-.5,-.1),(.24,-.95,.95),lean=.26,tw=-20,step=.42,wing=.9,lit=7,fx=[('gring',(.1,-1.0,.05),.75,VI),('gring',(.1,-1.0,.05),1.05,VI,(0,0,1),.02,.5)])],
  'bard':[t((-.3,-.45,.9),(0,0,1),(.62,-.35,1.1)),t((-.4,0,1.8),(0,0,1),(.55,-.3,1.4),lean=-.22,leg='up',lu=(-.05,-.4,1.1),lud=(1,0,.9),bu=(.6,0,.8),fx=[('gring',(0,0,.05),.6,'#ff8ab0')]),t((-.15,-.55,.85),(0,0,1),(.5,-.3,1.5),lean=-.14,hop=.28,leg='tuck',lu=(-.05,-.42,1.05),lud=(.9,0,.9),bu=(.6,0,.8),fx=[('notes',4,0),('notes',4,2),('gring',(0,0,-.2),1.0,GD),('ring',(0,-.6,1.2),.7,'#ff8ab0',(0,-1,0)),('spark',(-.1,-.7,1.1),.35,GD)]),t((-.5,-.1,1.5),(0,0,1),(.6,-.3,1.1),lean=.1,leg='kneel',hop=-.12,fx=[('notes',4,1),('gring',(0,0,.1),1.3,GD,(0,0,1),.02,.45)])],
  'monk':[t((-.25,-.5,1.1),(.8,0,.4),(.25,-.5,1.1),leg='wide',fx=[('gring',(0,0,.05),.6,CH)]),t((-.1,-.9,1.25),(.8,-.4,.3),(.35,-.3,1.0),lean=.2,tw=30,step=.3,fx=[('spark',(-.1,-1.2,1.25),.3,CH),('spark',(.25,-1.15,1.0),.25,CH),('spark',(-.3,-1.2,.95),.25,CH)]),t((.35,-.3,1.0),(.8,-.4,.3),(.05,-.92,1.2),lean=.22,tw=-30,step=.3,fx=[('spark',(.1,-1.25,1.35),.35,CH),('spark',(-.25,-1.2,1.15),.3,CH),('spark',(.35,-1.2,.9),.28,CH),('ring',(0,-1.15,1.15),.45,CH,(0,-1,0))]),t((-.5,.2,1.1),(.8,.3,.4),(.5,-.1,1.2),lean=-.4,hop=.3,leg='kick',fx=[('arc',(0,0,.85),(-.8,.2,-.4),(-.05,-1,.2),.7,1.35,CH),('spark',(-.16,-1.25,1.15),.6,CH,9),('ring',(-.16,-1.2,1.15),.5,CH,(0,-1,0))])],
  'sorcerer':[t((-.6,-.2,1.2),(0,0,1),(.6,-.2,1.2),hop=.06),t((-.75,0,1.5),(-.3,0,1),(.75,0,1.5),lean=-.14,hop=.24,lit=7,fx=[('bolt',(-.75,-.05,2.2),(.75,-.05,1.8),'#fff0a0',.035,2),('gring',(0,0,-.2),.65,'#ffb02e')]),t((-.7,0,1.8),(-.2,0,1),(.7,0,1.85),lean=-.24,hop=.4,lit=9,fx=[('bolt',(-.7,0,2.5),(-.9,0,3.2),'#fff0a0',.05,3),('bolt',(.7,0,2.1),(.9,0,3.1),'#59c2ff',.05,4),('bolt',(-.6,-.1,2.3),(.6,-.1,2.1),'#ffb02e',.045,5),('bolt',(-.5,-.2,.3),(-.8,-.4,-.35),'#59c2ff',.04,6),('bolt',(.4,-.2,.3),(.8,-.4,-.35),'#ffb02e',.04,7),('gring',(0,0,-.35),1.05,'#ffb02e'),('spark',(0,-.4,1.3),.5,'#ffb02e',9)]),t((-.5,-.7,1.0),(0,-.6,.6),(.5,-.7,1.0),lean=.24,hop=.1,lit=7,fx=[('bolt',(-.4,-.9,1.2),(-.3,-1.5,.2),'#fff0a0',.045,8),('bolt',(.4,-.9,1.2),(.5,-1.5,.2),'#59c2ff',.045,9)])],
  'artificer':[t((-.5,-.2,1.1),(0,-.1,1),(.3,-.6,1.0),lit=5),t((-.45,-.2,1.6),(0,.1,1),(.2,-.7,.6),lean=.12,leg='kneel',hop=-.14,lit=8,fx=[('gring',(0,-.5,.05),.4,'#7de8ff')]),t((-.3,-.6,.75),(0,-.6,-.6),(.3,-.6,.6),lean=.36,leg='kneel',hop=-.14,lit=9,fx=[('gglyph',(0,-.2,.04),1.0,'#7de8ff',(0,0,1)),('gcolumn',(0,0,0),1.05,2.3,'#7de8ff'),('gspark',(0,-.8,.3),.4,'#7de8ff')]),t((-.5,-.1,1.4),(0,0,1),(.45,-.3,1.3),lean=-.1,lit=6,fx=[('gcolumn',(0,0,0),1.2,1.9,'#7de8ff'),('gring',(0,0,1.9),1.0,'#7de8ff',(0,0,1),.03,.6)])],
  'warden':[t((-.45,-.35,1.3),(0,0,-1) if w=='spear' else (0,0,1),(.5,-.2,1.0)),t((-.35,-.35,1.75),(0,-.05,-1) if w=='spear' else (0,.2,1),(.5,-.1,1.1),lean=-.14,lit=7,fx=[('gleaves',(0,0,.3),.8,8)]),t((-.2,-.65,.8),(0,-.1,-1) if w=='spear' else (0,-.8,-.5),(.5,-.2,.9),lean=.3,leg='wide',lit=9,fx=[('spikes',(-.2,-1.3,0),9,'#6b4a2c',.8),('spikes',(.7,-.7,0),7,'#5f8a3a',.6),('spikes',(-.95,-.6,0),7,'#5f8a3a',.6),('gring',(0,-.3,.05),1.05,LF),('gleaves',(0,-.3,.9),1.0,9,.5)]),t((-.45,-.4,1.0),(0,0,1),(.5,-.3,.95),lean=.08,leg='wide',fx=[('spikes',(-.2,-1.3,0),7,'#6b4a2c',.5),('spikes',(.7,-.7,0),5,'#5f8a3a',.4),('spikes',(-.95,-.6,0),5,'#5f8a3a',.4)])]}[cls]
-WP={'knight':('sword','greatsword'),'paladin':('hammer','sword'),'cleric':('mace','staff'),'druid':('staff','spear'),'barbarian':('axe','greatsword'),'rogue':('dagger','sword'),'ranger':('bow','spear'),'wizard':('staff','wand'),'warlock':('staff','wand'),'bard':('lute','bow'),'monk':('wraps','staff'),'sorcerer':('wand','staff'),'artificer':('gizmo','hammer'),'warden':('spear','axe')}
+WP={'knight':('sword','greatsword'),'paladin':('hammer','sword'),'cleric':('mace','staff'),'druid':('staff','spear'),'barbarian':('axe','greatsword'),'rogue':('dagger','sword'),'ranger':('bow','spear'),'wizard':('staff','wand'),'warlock':('sword','greatsword'),'bard':('lute','bow'),'monk':('wraps','staff'),'sorcerer':('wand','staff'),'artificer':('gizmo','hammer'),'warden':('spear','axe')}
 def idle(cls,w):
+    if cls=='warlock':return IDLE['pact']
     k='mstaff' if cls=='monk' and w=='staff' else w if w in IDLE else 'def';return IDLE[k]
 STR=.42
 def foot(p,x,hop,S=STR):
@@ -225,7 +238,7 @@ def foot(p,x,hop,S=STR):
     if p<.5:return(x,-S+4*S*p,-hop)
     q=(p-.5)*2;e=q*q*(3-2*q);return(x,S-2*S*e,.27*math.sin(math.pi*q)-hop*.5)
 def frames0(cls,w):
-    I=idle(cls,w);heavy=w in('greatsword','axe','hammer') or cls in('knight','warden','paladin');walk=[]
+    I=idle(cls,w);heavy=w in('greatsword','axe','hammer') and cls!='warlock' or cls in('knight','warden','paladin');walk=[]
     for i in range(8):
         p=i/8;a=math.cos(2*math.pi*p);hop=(.05 if heavy else .085)*abs(math.sin(2*math.pi*p))-.03;k=.1 if heavy else .17;R_,L=I['r'],I['l']
         two_=w in('greatsword','axe') and cls in('barbarian','knight') or w=='lute' or w=='gizmo' or (w=='staff' and cls=='monk')
@@ -266,7 +279,7 @@ def follow(F,F0,cls,w):
         for q in P['fx']:
             n=q[0]
             if n=='arc' and P['leg']!='kick' and w!='lute':
-                hs=sorted(('R','L') if w=='dagger' else ('R',),key=lambda h:-(e[h]-ep[h]).length);h=hs[min(nth,len(hs)-1)];nth+=1;a,b=ep[h]-C,e[h]-C
+                hs=sorted(('R','L') if w=='dagger' else ('L',) if cls=='warlock' and k>12 else ('R',),key=lambda h:-(e[h]-ep[h]).length);h=hs[min(nth,len(hs)-1)];nth+=1;a,b=ep[h]-C,e[h]-C
                 if a.length<.2 or b.length<.2:continue
                 an=a.angle(b)
                 if an<.2:continue

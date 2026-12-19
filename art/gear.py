@@ -83,7 +83,16 @@ def weap(cls,w,P,t):
     if not t:
         return b
     if w=='sword' and not hid:blade(b,R,dn,.95 if cls!='rogue' else 1.0,.11 if cls!='rogue' else .07,t)
-    if w=='greatsword':blade(b,R,dn,1.25,.2,t)
+    if w=='greatsword' and cls=='warlock':
+        S,T_,J,K_,C=mt(t);e,x,n=heroes.slabq(dn);b.ico(R-dn*.29,.085,J);b.ico(R+dn*.15-n*.07,.07,J)
+        for s in(-1,1):
+            for i in range(1+t):p=R+dn*.15+x*s*(.2+.05*i);b.cone(p,p+x*s*(.16-.02*i)+dn*(.04+.12*i),.045,.004,T_,seg=8)
+        if t>1:
+            for s in(-1,1):b.box(R+dn*.95+x*s*.19,(.05,.06,.66),T_,rot=e,bev=.012)
+        if t>2:
+            for s in(-1,1):
+                for i in range(4):p=R+dn*(.5+.22*i)+x*s*.19;b.cone(p,p+x*s*.12+dn*.13,.05,0,S,seg=4,smooth=False)
+    elif w=='greatsword':blade(b,R,dn,1.25,.2,t)
     if w=='dagger':blade(b,R,dn,.42,.1,t);blade(b,L,LD,.42,.1,t)
     if w=='hammer' and not hid:head(b,R+dn*.78,dn,.27,t)
     if w=='mace':head(b,R+dn*.62,dn,.22,t)
@@ -132,7 +141,7 @@ def weap(cls,w,P,t):
                 if t==4:b.cone(H+o,H+o+a*.24,.05,0,M0(['#ff8a22','#ffd35a'][i%2],0,.3,5),seg=6)
     if cls in('knight','paladin') and w!='greatsword':shieldx(b,L+V((.02,-.16,0)),t,cls=='knight')
     if cls=='warden':shieldx(b,L+V((.02,-.16,0)),t,False)
-    if cls=='warlock' or cls=='wizard' and w=='wand':bookx(b,L+V((.02,-.1,.22)),t)
+    if cls=='wizard' and w=='wand':bookx(b,L+V((.02,-.1,.22)),t)
     if cls=='sorcerer':
         o=L+V((0,-.06,.2));[b.ico(o+V((.17*math.cos(i*6.283/t),-.03,.17*math.sin(i*6.283/t))),.045,mt(t)[2]) for i in range(t)]
     if cls=='cleric' and w=='mace':b.ico(L+V((0,-.16,.13)),.06,mt(t)[2])
@@ -143,7 +152,7 @@ def rig(P,yaw=50):
     b.root.rotation_euler=(0,0,math.radians(yaw+P['yaw']));b.root.location=(P['x'],0,P['hop']);return b
 def armor(cls,P,t):
     """armor pieces worn over the body: shoulders, collar, chest and belt, by armor type and rarity"""
-    b=rig(P);k=ARM[cls];S,T_,J,K_,C=mt(t);robe=cls in('cleric','druid','wizard','warlock','sorcerer');fy=-.29;LT=M0(['','#4f5a30','#33507c','#2c1f42','#8a2a1c'][t],0,.75)
+    b=rig(P);k=ARM[cls];S,T_,J,K_,C=mt(t);robe=cls in('cleric','druid','wizard','sorcerer');fy=-.29;LT=M0(['','#4f5a30','#33507c','#2c1f42','#8a2a1c'][t],0,.75)
     def medal(z,r):
         c=V((0,fy-.02,z));b.tor(c,r,r*.22,T_,(math.pi/2-.1,0,0));b.ico(c+V((0,-.02,0)),r*.8,J)
         if t==4:[b.cone(c+V((r*math.cos(i*.785),0,r*math.sin(i*.785))),c+V((r*2*math.cos(i*.785),-.01,r*2*math.sin(i*.785))),r*.32,0,M0('#ffb52e',.6,.25),seg=6) for i in range(8)]
