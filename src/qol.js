@@ -1,7 +1,7 @@
 /* ---------- comfort settings: kept per device, not in the save ---------- */
-const CF={tx:0,sh:2,cb:0,wr:1};try{Object.assign(CF,JSON.parse(localStorage.getItem('raid_dynasty_cf')||'{}'))}catch(e){}
+const CF={tx:0,sh:2,cb:0,wr:1,ch:1};try{Object.assign(CF,JSON.parse(localStorage.getItem('raid_dynasty_cf')||'{}'))}catch(e){}
 const cfGo=()=>{const c=document.documentElement.classList;c.toggle('tx1',CF.tx===1);c.toggle('tx2',CF.tx===2);c.toggle('cb',!!CF.cb)};cfGo();
-const CFS=[['tx','Text size',[[0,'Normal'],[1,'Large'],[2,'Largest']]],['sh','Screen shake',[[2,'Full'],[1,'Less'],[0,'Off']]],['cb','Colorblind markers',[[0,'Off'],[1,'On']]],['wr','Week review',[[1,'On'],[0,'Off']]]];
+const CFS=[['tx','Text size',[[0,'Normal'],[1,'Large'],[2,'Largest']]],['sh','Screen shake',[[2,'Full'],[1,'Less'],[0,'Off']]],['cb','Colorblind markers',[[0,'Off'],[1,'On']]],['ch','Fight banter',[[1,'On'],[0,'Off']]],['wr','Week review',[[1,'On'],[0,'Off']]]];
 const cfDom=()=>`<div class="card"><h3>Comfort</h3>${CFS.map(([k,n,L])=>`<div class="row cfr"><b class="g">${n}</b>${L.map(([v,t])=>`<button class="${CF[k]===v?'on':''}" aria-pressed="${CF[k]===v}" data-a="cf:${k}.${v}">${t}</button>`).join('')}</div>`).join('')}<p class="sm mut" style="margin:8px 0 0">Colorblind markers turn red and green into blue and orange, and stripe the danger zones. These settings stay on this device.</p></div>`;
 /* ---------- recovery ---------- */
 const enGain=()=>38+G.fac.infirm*4+sk('rest')*5+(own('heal')?6:0);
