@@ -2,11 +2,11 @@
 import sys,os;sys.path.insert(0,'/home/claude/art');AV=sys.argv[1:];sys.argv=['x']
 import bare
 from bare import *
-G=bare.G;SK,HR,SC=G['SK'],G['HR'],G['SC'];WHO={'bel':('paladin','human'),'coy':('rogue','elf'),'vin':('druid','human'),'mec':('ranger','human'),'wyn':('warlock','human')}
-SK.update(bel='#c98f68',coy='#e3bfa4',vin='#c79a78',mec='#d9a179',wyn='#dba886');HR.update(bel='#37302e',coy='#17161f',vin='#efeae0',mec='#a8471f',wyn='#5a3620');SC.update(bel=1.04,coy=1.03,vin=1.0,mec=1.02,wyn=1.04)
-NC=dict(bel='#234a94',coy='#1f4a4c',vin='#8a3f22',mec='#5b3a63',wyn='#a81f24');NT=dict(vin='#e0b04a',mec='#e08a2c',wyn='#d8a63a');CUR=[None];hx0=bare.headx
+G=bare.G;SK,HR,SC=G['SK'],G['HR'],G['SC'];WHO={'bel':('paladin','human'),'coy':('rogue','elf'),'vin':('druid','human'),'mec':('ranger','human'),'wyn':('warlock','human'),'phi':('knight','human')}
+SK.update(bel='#c98f68',coy='#e3bfa4',vin='#c79a78',mec='#d9a179',wyn='#dba886',phi='#b97a52');HR.update(bel='#37302e',coy='#17161f',vin='#efeae0',mec='#a8471f',wyn='#5a3620',phi='#2b2220');SC.update(bel=1.04,coy=1.03,vin=1.0,mec=1.02,wyn=1.04,phi=1.05)
+NC=dict(bel='#234a94',coy='#1f4a4c',vin='#8a3f22',mec='#5b3a63',wyn='#a81f24',phi='#c9922c');NT=dict(phi='#c27a3c',vin='#e0b04a',mec='#e08a2c',wyn='#d8a63a');CUR=[None];hx0=bare.headx
 def headx(b,cls,sp,P,h,hair,C,tr,skin):
-    n=CUR[0];bare.NL[0]=n=='vin';old=HR[sp];HR[sp]=HR.get(n,old);hx0(b,cls,sp,P,h,hair,C,tr,skin);HR[sp]=old;hh=M0(HR[n],0,.71);hh.pass_index=3;be=M0(HR[n],0,.74)
+    n=CUR[0];bare.NL[0]=n=='vin';old=HR[sp];HR[sp]=HR.get(n,old);n!='phi' and hx0(b,cls,sp,P,h,hair,C,tr,skin);HR[sp]=old;hh=M0(HR[n],0,.71);hh.pass_index=3;be=M0(HR[n],0,.74)
     if n=='bel':
         b.shell(h,.43,hh,lambda v:v.z>-.3 and(v.y>-.2 or v.z>.5));b.ball(h+V((0,-.2,-.27)),(.28,.2,.17),be);b.ball(h+V((0,-.33,-.2)),(.17,.09,.1),be)
         for x in(-1,1):b.ball(h+V((x*.28,-.12,-.16)),(.1,.17,.19),be);b.box(h+V((x*.15,-.375,.15)),(.16,.05,.045),be,rot=(0,x*.12,0),bev=.015)
@@ -38,6 +38,13 @@ def headx(b,cls,sp,P,h,hair,C,tr,skin):
         b.sheet(rows,st,.022)
         b.ball(h+V((0,-.335,-.265)),(.1,.06,.06),be)
         for x in(-1,1):b.path([h+V((x*.012,-.398,-.112)),h+V((x*.07,-.394,-.12)),h+V((x*.12,-.378,-.15))],.017,.008,be);b.box(h+V((x*.15,-.375,.14)),(.15,.05,.042),be,rot=(0,x*.16,0),bev=.015)
+    if n=='phi':
+        # nothing on top at all; everything he has left went into the chin
+        gl=M('#ffe9d6',0,.15,.55);b.path([h+V((x,-.402*math.sqrt(max(0,1-(x/.41)**2-(z/.395)**2)),z)) for x,z in((-.2,.27),(-.15,.315),(-.085,.34))],.02,.012,gl)
+        for x in(-1,1):
+            b.box(h+V((x*.155,-.375,.15)),(.17,.055,.055),be,rot=(0,-x*.2,0),bev=.015)
+            b.path([h+V((x*.01,-.402,-.098)),h+V((x*.075,-.398,-.112)),h+V((x*.125,-.375,-.165)),h+V((x*.125,-.345,-.235)),h+V((x*.07,-.335,-.29))],.03,.034,hh)
+        b.ball(h+V((0,-.335,-.285)),(.125,.085,.085),hh);b.cone(h+V((0,-.345,-.29)),h+V((0,-.4,-.475)),.105,.02,hh,seg=14);b.ball(h+V((0,-.39,-.235)),(.03,.02,.03),hh)
     if n=='mec':
         br=M('#d8a03a',.95,.25);dk=M('#3a2a22',0,.6);gl=M('#59e0d0',.1,.15,1.6)
         b.shell(h,.425,hh,lambda v:v.z>-.2 and(v.y>-.2 or v.z>.5))

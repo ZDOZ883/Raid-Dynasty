@@ -4,7 +4,7 @@ import sys,os;AQ=sys.argv[1:];sys.argv=['x'];sys.path.insert(0,'/home/claude/art
 import named;from named import *
 import bare as BR,body as BDY
 from kit import bpy,M,V
-BONE_='#e9dfc6';NM5=['bel','coy','vin','mec','wyn'];GL_=dict(bel='#ffd86a',coy='#59f0a8',vin='#8dff5a',mec='#b07bff',wyn='#ff4a3a')
+BONE_='#e9dfc6';NM5=['bel','coy','vin','mec','wyn','phi'];GL_=dict(bel='#ffd86a',coy='#59f0a8',vin='#8dff5a',mec='#b07bff',wyn='#ff4a3a',phi='#ffb13a')
 def bm():return M(BONE_,0,.62)
 def dk():return M('#17121c',0,.9)
 EYE=['#6ad8ff']

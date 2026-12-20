@@ -2,7 +2,7 @@
 import os,glob
 from PIL import Image
 from multiprocessing import Pool
-I='/home/claude/game/img/';ORD='human elf dwarf orc halfling ember gnome drake giant cat wrt'.split();NM=dict(paladin='bel',rogue='coy',druid='vin',ranger='mec',warlock='wyn')
+I='/home/claude/game/img/';ORD='human elf dwarf orc halfling ember gnome drake giant cat wrt'.split();NM=dict(paladin='bel',rogue='coy',druid='vin',ranger='mec',warlock='wyn',knight='phi')
 def go(a):
     c,n,L=a;W=Image.new('RGBA',(1800,900*len(L)))
     for i,s in enumerate(L):

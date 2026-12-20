@@ -60,6 +60,24 @@ const BD=[
 ['wynn','mechy',['Your arrows say things when they go past.','Good things?','One of them apologized.']],
 ['mechy','wynn',['I could banish the arm.','For four seconds.','Four very nice seconds.','*the arm makes a rude gesture*']],
 ['wynn','mechy',['Everything you own glows.','Not true. The socks only hum.']],
+/* Phideus and everybody */
+['phideus','belger',['Your shield has a name?','Margaret.','Mine has forty-one.']],
+['belger','phideus',['Do you ever miss it? The hair?','It was brave hair. It went first.']],
+['phideus','belger',['You block with your face.','It is a strong face.','It is a FLAT face, now.']],
+['belger','phideus',['I swore an oath to protect you.','I swore an oath to fix your footwork. We are both tired.']],
+['coyeen','phideus',['I can see my cards in your head.','So can everybody else.','*slowly folds*']],
+['phideus','coyeen',['You stand like a man about to leave.','I AM a man about to leave.','Good stance for it.']],
+['coyeen','phideus',['Forty-one wins? Who was holding the bets?','Why?','No reason. Who, though?']],
+['vinarius','phideus',['Nothing grows up there at all?','Do not try.','*already holding a seed*']],
+['phideus','vinarius',['Does the bear keep its guard up?','The bear does not need a guard.','EVERYBODY needs a guard.']],
+['vinarius','phideus',['My knee says rain.','Mine says snow.','*both look out of the window, very seriously*']],
+['mechy','phideus',['Your head keeps blinding me when I aim.','That is called an advantage.','For WHO?']],
+['phideus','mechy',['In my day an arrow went straight.','In your day, so did everyone\'s back.']],
+['mechy','phideus',['I made you a helmet.','No.','It is see-through.','...No.']],
+['phideus','wynn',['Your left hand drops when you swing.','That is not my left hand.','Tell it to keep its guard up.']],
+['wynn','phideus',['The arm wants to stroke the goatee.','It may ask politely.','*it asks politely*']],
+['phideus','wynn',['Is that a sword or a door?','Yes.']],
+['phideus','',['You hold that fork like an amateur.','It is SOUP.','Then why do you have a fork?']],
 /* any two */
 ['','',['Is there soup?','There is always soup.','Is it the same soup?','It is ALWAYS the same soup.']],
 ['','',['You snore.','I am told it is heroic.','By whom?','I tell myself. Between snores.']],
@@ -167,6 +185,7 @@ const BS=[
 ['vinarius','','The floorboards remember being trees. They like you.'],['vinarius','','*feeds a crumb to something in his beard*'],['vinarius','','I planted a seed in the corner. Nobody sit there for forty years.'],['vinarius','','The bear wants to know who finished the honey.'],['vinarius','','I was asleep. The bear was listening.'],['vinarius','','This salad and I grew up together.'],['vinarius','','Hm. Rain by evening. My knee told me. My other knee disagrees.'],
 ['mechy','','I fixed the clock. It is fast now. Very fast.'],['mechy','','Do not touch the blue arrow. Do not look at the blue arrow. Where is the blue arrow?'],['mechy','','I shot an apple off a tree. Then the tree off a hill.'],['mechy','','*one arrow is still going around the rafters*'],['mechy','','I do not miss. I take the scenic route.'],['mechy','','The goggles are staying on. This is about trust.'],['mechy','','If a small glowing circle appears under your chair: step left.'],
 ['wynn','','It likes the fire. I have stopped asking why.'],['wynn','','*the arm waves at the cook. Wynn apologizes to the cook.*'],['wynn','','It has started finishing my drinks. I do not know where they go.'],['wynn','','I read the small print on the soup. You cannot be too careful.'],['wynn','','Nobody arm wrestle me. I mean it. It has been practicing.'],['wynn','','*gently takes a fork away from his own hand*'],['wynn','','The cloak is red so you cannot see what got on it.'],
+['phideus','','*polishes the sword. Polishes the shield. Polishes the head.*'],['phideus','','Lesson one: feet. Lesson two: feet. Lesson three: why are you looking at my feet?'],['phideus','','The hair retired. The chin still works.'],['phideus','','I have seen better stances on a broken chair. That chair there.'],['phideus','','*combs the goatee with a very small comb*'],['phideus','','Somebody asked if I get cold up here. Yes. Always. Next question.'],['phideus','','The knee says rain. The knee has never lost a bet.'],['phideus','','A draft! Somebody shut that door! I feel it before any of you!'],
 ['','inj','Ribs still hurt. I will be fine. Do not make me laugh.'],['','inj','It only hurts when I breathe, move, or exist.'],['','inj','The healer said rest. I am resting at this mug.'],['','inj','I have been bandaged by someone who was clearly wrapping a gift.'],
 ['','tired','I could sleep standing up.'],['','tired','*is asleep with both eyes open*'],['','tired','If I close my eyes it is only to think. Loudly. Through my nose.'],['','tired','I put my boots on the wrong feet. Then somebody else\'s feet.'],
 ['','low','I have been happier.'],['','low','I am fine. I am FINE. Pass the bread. ALL the bread.'],['','low','Nobody remembered it was my birthday. It was not, but still.'],
@@ -197,7 +216,7 @@ coffee:['I can hear COLORS.','I have cleaned the armory. Twice. What is next?','
 cake:['Is it my birthday? It is NOW.','*eats the whole cake while looking you straight in the eye*','I take back what I said about this guild.','I would die for this cake. Put that in the contract.','There is honey in my glove. Worth it.'],
 salve:['It smells like a wet goat. It WORKS like a wet goat too.','It tingles. Is it meant to tingle? It is tingling in a rhythm.','I ate a bit. Nobody told me not to.','Cold! COLD! Oh. Oh, that is nice.'],
 surgeon:['They gave me a stick to bite. I bit the surgeon.','Thirty stitches! They spelled my name!','Good as new. Well. Good as last year.','*waves the arm around* Look! It goes BOTH ways again!','The surgeon said "oops" only once.'],
-belger:['Thank the cook for me. And the goat.','I will eat this standing. In case.'],coyeen:['I already had two. Put this one on Belger\'s bill.','You PAID for this? I know where they keep them.'],vinarius:['I knew some of these carrots.','The bear says thank you. The bear also says: salmon.'],mechy:['Needs more lightning.','*shoots a crumb off the far wall, satisfied*'],wynn:['I got the first half. The arm got the rest.','*the arm is holding its own spoon*'],
+belger:['Thank the cook for me. And the goat.','I will eat this standing. In case.'],coyeen:['I already had two. Put this one on Belger\'s bill.','You PAID for this? I know where they keep them.'],vinarius:['I knew some of these carrots.','The bear says thank you. The bear also says: salmon.'],mechy:['Needs more lightning.','*shoots a crumb off the far wall, satisfied*'],wynn:['I got the first half. The arm got the rest.','*the arm is holding its own spoon*'],phideus:['Good. Elbow in when you stir, next time.','*there is soup in the goatee. Nobody is brave enough to say so.*'],
 sk:['*it lands on the floor, under the chair* Lovely. Compliments to the cook.','I cannot taste it. I can hear it, though.'],
 };
 /* shouted in a fight */
@@ -214,6 +233,7 @@ belger:{kill:['Forgive me! And also, no!','Rest now. Over there.'],ult:['Friends
 coyeen:{kill:['I had money on that!','Dropped this! It is mine now!'],ult:['Here! No, here! No, HERE!'],hurt:['Not the hair!'],d6:['SIX! Did you see? SIX!','The dice LOVE me!'],d1:['That does not count!','The floor is crooked!','I meant to do that!']},
 vinarius:{kill:['Back to the soil with you.','You will make a lovely fern.'],ult:['Hold my staff. And my robe. And RUN.'],hurt:['I am an old man! And a large bear!'],roots:['Mind the gap!','They have been waiting all week for this.']},
 mechy:{kill:['Straight through the middle! Both middles!','Did you like the swirl?'],ult:['EVERYTHING! AT ONCE!'],hurt:['My goggles! They are FINE! Carry on!'],ban:['Back in four seconds! Nobody move!','Goodbye! Hello soon!'],curve:['It knows what it did wrong.']},
+phideus:{kill:['Forty-two! No. We do not count that one.','Class dismissed!','And THAT is why we keep the guard up!'],ult:['Everybody watch! I am only showing this ONCE!','Right! The WHOLE lesson!'],hurt:['Not the goatee!','Good hit! Terrible follow-through!'],rip:['Mine, thank you!','Predictable!','Too slow! And I have ONE KNEE!'],l0:['Feet!','What did I SAY about feet!'],l1:['Form a circle! Good! Goodbye!'],l2:['You were not using that!','Give me that!']},
 wynn:{kill:['It is not me doing that! Mostly!','Clause nine: everybody loses.'],ult:['Fine. FINE. Off the leash.'],hurt:['It is enjoying this more than I am.'],cut:['No magic at the table!','Returned to sender!','I do not accept deliveries!']},
 sk:{kill:['Welcome to the club!','It gets easier!'],hurt:['Joke is on you! Nothing in there!','That was load bearing!'],low:['I have died twice. I am getting GOOD at it.']},
 };
@@ -299,6 +319,8 @@ const BDD=[
 ['vinarius',['Something is growing where he used to sit.','Do not move it.','I watered it.']],
 ['vinarius',['The bees came to the window today.','Did you tell them?','They already knew.']],
 ['mechy',['There is an arrow still going around the rafters.','Leave it.','It stops for a moment, over his chair.']],
+['phideus',['Somebody dropped their elbow at practice today.','Did you fix it?','I heard him say it. So yes.']],
+['phideus',['There is a forty-second mark on his shield.','Who put it there?','We all did.']],
 ['wynn',['The fire burned red tonight.','It does that now.','He would say not to read too much into it. Then he would read all of it.']],
 ];
 const BDS=['*turns {dead}\'s mug the right way up, then upside down again*','*pours two. Drinks one.*','I keep saving up things to tell {dead}.','{dead} had the bunk by the window. I told the new one it was broken.','I am not sad. It is the onions. I am not near any onions.','*hums the tune {dead} used to get wrong, and gets it wrong on purpose*','{dead} laughed like a door. I would give a lot for that door.','*has carved a small {dead} out of bread. Cannot bring themselves to eat it.*'];
