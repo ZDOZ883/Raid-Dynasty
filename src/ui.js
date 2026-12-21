@@ -1,3 +1,5 @@
+/* keep room under the page for the tab bar, however tall the phone's text makes it */
+{const n=document.getElementById('nav'),f=()=>{const h=n&&!n.hidden?n.getBoundingClientRect().height:0;document.documentElement.style.setProperty('--navh',Math.ceil(h/((document.querySelector('.tx2 #view')?1.25:document.querySelector('.tx1 #view')?1.12:1)))+'px')};if(n&&window.ResizeObserver)new ResizeObserver(f).observe(n);addEventListener('resize',f);setTimeout(f,0)}
 /* ---------- interface ---------- */
 const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='raid_dynasty_v1',ui={tab:'hall',sub:'up',sort:'pow',gate:null,party:[],stk:1,ov:null,arm:{},auto:0,spd:1,setup:{arch:'rec',phil:'bal',col:'#c93f2b'}};

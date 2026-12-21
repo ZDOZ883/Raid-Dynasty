@@ -25,7 +25,7 @@ input,textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid var(
 </style></head><body>
 <style>
 #top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;padding:calc(var(--t) + 8px) 16px 8px}#top>div{max-width:1100px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between}#top b.gt{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top span{white-space:nowrap;font-weight:700;font-size:15px}
-#view{max-width:1100px;margin:auto;padding:14px 16px calc(96px + var(--b))}
+#view{max-width:1100px;margin:auto;padding:14px 16px calc(var(--navh,72px) + 40px + var(--b))}@supports (height:100lvh){#view{padding-bottom:calc(var(--navh,72px) + 40px + var(--b) + 100lvh - 100svh)}}
 #nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#1f1a24;padding:6px 8px calc(6px + var(--b));display:flex;justify-content:center;gap:4px}#nav button{flex:1;max-width:150px;background:none;padding:6px 2px;font-size:16px;color:var(--mut);position:relative}#nav button.on{background:var(--red);color:#fff}#nav i{position:absolute;top:4px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
 body.full #top,body.full #nav{display:none}
 #ov{position:fixed;inset:0;z-index:50;background:rgba(20,15,24,.82);overflow:auto;padding:calc(var(--t) + 14px) 12px calc(20px + var(--b));display:none}#ov.on{display:block}#ov>div{max-width:620px;margin:auto;background:var(--card);border-radius:14px;padding:16px}
@@ -611,6 +611,8 @@ function brkGo(){const B=document.querySelectorAll('#bf>.brk');if(!B.length)retu
 /* ---------- muttered between rooms ---------- */
 function bRoom(r){const q=r.map[r.cur];if(q.bt===undefined){const H=r.u.filter(u=>!u.dead&&!u.down).map(u=>gl(u.id)).filter(Boolean);q.bt=0;if(CF.ch&&H.length&&Math.random()<.8){const own=H.length>1&&Math.random()<.4?bDuo(H):null;if(own&&!own.L.some(t=>/soup|table|mug|chair|fire|roof|supper|tea|bread|sausage|stew|pantry|pie|tavern/i.test(t)))q.bt=own.L.map((t,i)=>[(i%2?own.b:own.a).n.split(' ')[0],t]);else{const kt=Object.entries(r.kt||{}).sort((a,b)=>b[1]-a[1])[0],kk=kt&&kt[1]>2&&Math.random()<.45?tkPick(BMK.filter(x=>x.length===1||H.length>1).map(x=>[x,1]),x=>x[0]):null;if(kk){const[a,b]=shuf(H);q.bt=kk.map((t,i)=>[(i%2?b:a).n.split(' ')[0],bFill(t,{foe:kt[0],k:kt[1]})])}else{const t=tkPick([...BM.any.map(x=>[x,1]),...(BM[r.g.th]||[]).map(x=>[x,3])].filter(([x])=>x.length===1||H.length>1),x=>x[0]);if(t){const[a,b]=shuf(H);q.bt=t.map((s,i)=>[(i%2?b:a).n.split(' ')[0],s])}}}}}
  return q.bt?`<div class="mut2">${q.bt.map(([n,t])=>`<p>${bAct(t)?`<i>${/^(nobody|too late|the |you see |\.\.\.)/.test(bTxt(t))?'':`<b>${esc(n)}</b>`}${esc(bTxt(t))}</i>`:`<b>${esc(n)}</b>${esc(bTxt(t))}`}</p>`).join('')}</div>`:''}
+/* keep room under the page for the tab bar, however tall the phone's text makes it */
+{const n=document.getElementById('nav'),f=()=>{const h=n&&!n.hidden?n.getBoundingClientRect().height:0;document.documentElement.style.setProperty('--navh',Math.ceil(h/((document.querySelector('.tx2 #view')?1.25:document.querySelector('.tx1 #view')?1.12:1)))+'px')};if(n&&window.ResizeObserver)new ResizeObserver(f).observe(n);addEventListener('resize',f);setTimeout(f,0)}
 /* ---------- interface ---------- */
 const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='raid_dynasty_v1',ui={tab:'hall',sub:'up',sort:'pow',gate:null,party:[],stk:1,ov:null,arm:{},auto:0,spd:1,setup:{arch:'rec',phil:'bal',col:'#c93f2b'}};
