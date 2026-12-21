@@ -54,11 +54,43 @@ def cwisp(b,pose):
     for s in(-1,1):b.ball((s*.085,-.22,.8),(.04,.03,.06),M('#123a52',0,.2))
     for i in range(3):a=i*2.1+(1 if pose=='walkA' else 0);b.ball((.55*math.cos(a),.55*math.sin(a),.6+.22*i),.045,M('#c8f6ff',0,.3,9))
     b.path([(0,.1,.4),(0,.25,.15),(.05,.45,-.02)],.1,.02,M('#8fe6ff',0,.3,4))
+def cjelly(b,pose):
+    """a small jellyfish who cannot stop dancing: pale glass bell, a warm heart, frilled rim, ribbon arms"""
+    W=pose[:4]=='walk';ph=m.PH[0] if W else 0;sw=math.sin(2*math.pi*ph) if W else 0;bob=abs(math.cos(2*math.pi*ph))*.12 if W else 0
+    z={'wind':.16,'hit':.02,'rec':.06}.get(pose,.05)+bob;sq={'wind':.82,'hit':1.18,'rec':1.06}.get(pose,1)*(1-.06*abs(sw));c=V((sw*.18,0,1.02+z));tilt=sw*.28
+    G=M('#b9a2ec',0,.15,.08,.78);F=M('#9a7fe0',0,.25,.1);H=M('#ff8fc8',0,.3,1.1 if pose!='hit' else 4)
+    b.shell(c,.5,G,lambda v:v.z>-.12,rot=(0,tilt,0),sc=(1/sq**.5,1/sq**.5,sq*1.05))
+    b.ball(c+V((0,.02,.06)),(.22,.22,.2),H);b.ball(c+V((0,.02,.08)),(.11,.11,.1),M('#ffe0f0',0,.3,2.5))
+    for i in range(14):a=i*math.tau/14;r=.5/sq**.5;b.ball(c+V((r*math.cos(a),r*math.sin(a),-.07+math.sin(a)*tilt*-.5*r)),(.075,.075,.05),F)
+    eyes(b,c+V((0,0,.1)),.53,'#241c3a',.16,.09,0,.0,-.99)
+    b.path([c+V((-.08,-.525,-.07)),c+V((0,-.545,-.12)),c+V((.08,-.525,-.07))],.018,.018,M('#241c3a',0,.4))
+    for s_ in(-1,1):b.ball(c+V((s_*.27,-.46,-.05)),(.065,.03,.04),M('#ff7ab8',0,.6,.3))
+    t=c+V((.3,.1,.34));R_=M('#c93f2b',0,.5)
+    for s_ in(-1,1):b.ball(t+V((s_*.09,0,.02)),(.1,.05,.065),R_,(0,s_*.4,0))
+    b.ball(t,.045,M('#a8301f',0,.5))
+    b.ball(c+V((0,.02,-.12)),(.16,.16,.14),M('#ff9fd0',0,.3,.15));b.limb(c+V((0,.02,.0)),c+V((0,.02,-.2)),.13,.11,M('#ff9fd0',0,.3,.15))
+    def rope(P,r1,r2,mt):
+        n=len(P)-1;b.path(P,r1,r2,mt)
+        for i in range(1,n):b.ball(P[i],r1+(r2-r1)*i/n,mt)
+    hit=pose=='hit';spread=1.5 if hit else 1.0
+    for i in range(4):
+        a=i*math.tau/4+.4;r=.1;k=.16*math.sin(i*1.7+ph*6.28*2) if W else .05*math.sin(i*2.1)
+        P=[c+V((r*.5*math.cos(a),r*.5*math.sin(a),.02)),c+V((r*math.cos(a),r*math.sin(a),-.12))]
+        for j in range(1,10):q=j/9;P.append(c+V((r*math.cos(a)*(1+q*.9*spread)+math.sin(q*3+i)*.1+k*q-sw*q*.35,r*math.sin(a)*(1+q*.7*spread)+math.cos(q*3+i)*.08,-.12-q*.78*(1.1 if pose=='wind' else 1))))
+        rope(P,.075,.024,M(['#ff9fd0','#b49aff'][i%2],0,.3,.15))
+    for i in range(8):
+        a=i*math.tau/8;r=.4/sq**.5;k=.2*math.sin(i*2.3+ph*6.28) if W else .06*math.sin(i*1.3)
+        P=[c+V((r*.8*math.cos(a),r*.8*math.sin(a),.0)),c+V((r*math.cos(a),r*math.sin(a),-.09))]
+        for j in range(1,8):q=j/7;P.append(c+V((r*math.cos(a)*(1+.25*q*spread)+k*q-sw*q*.5,r*math.sin(a)*(1+.2*q*spread),-.1-q*.62)))
+        rope(P,.034,.012,M('#d8ccff',0,.3,.2))
+    if hit:
+        for i in range(10):a=i*.63;b.ball(c+V((.85*math.cos(a),.6*math.sin(a),-.5+.15*math.sin(i*1.9))),.05,M('#fff3a0',0,.3,9))
+    if pose=='wind':b.tor(c+V((0,0,-.1)),.62,.02,M('#ffe08a',0,.3,6),rot=(0,0,0))
 def cmimic(b,pose):
     b.root.scale=(.82,)*3;mimic(b,pose)
     for i,(x,y) in enumerate(((-.36,-.24),(.36,-.24),(-.36,.24),(.36,.24))):u=.12 if pose=='walkA' and i in(0,3) or pose=='walkB' and i in(1,2) else 0;b.ball((x,y,.02+u),(.13,.17,.09),M('#5a3018',0,.7))
     b.ball((.42,-.4,.62),(.1,.06,.07),M('#c93f2b',0,.6));b.ball((.62,-.4,.62),(.1,.06,.07),M('#c93f2b',0,.6));b.ball((.52,-.43,.62),.05,M('#a8301f'))
-COMP=dict(cwolf=cwolf,cowl=cowl,cdrake=cdrake,cgriff=cgriff,cuni=cuni,csprout=csprout,cwisp=cwisp,cmimic=cmimic)
+COMP=dict(cjelly=cjelly,cwolf=cwolf,cowl=cowl,cdrake=cdrake,cgriff=cgriff,cuni=cuni,csprout=csprout,cwisp=cwisp,cmimic=cmimic)
 ALLM.update(COMP)
 if __name__=='__main__':
     O='/tmp/cm';os.makedirs(O,exist_ok=True);reset();setup(240,240,24);sc=bpy.context.scene;sc.render.threads_mode='FIXED';sc.render.threads=1;sc.view_settings.exposure=.35

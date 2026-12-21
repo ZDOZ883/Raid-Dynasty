@@ -221,6 +221,7 @@ sk:['*it lands on the floor, under the chair* Lovely. Compliments to the cook.',
 };
 /* shouted in a fight */
 const BF={
+taunt:['Hey! Over here! Yes, you!','Pick on someone your own size!','Leave them alone. Try me.','Eyes on me, ugly!'],oheal:['Hold still.','That will scar nicely.','Patch job. Do not pick at it.'],
 flask:['Tastes like a candle!','Who BREWED this? Again!','I can feel my face! Is this my face?'],fury:['WHY AM I SO ANGRY? I LOVE IT!','Everything is RED and I am HAPPY!','HOLD MY OTHER MUG!'],skin:['I am a WALL! Hit me! Go on!','I cannot bend my knees!','Knock knock! That is my forehead!'],feather:['I was having such a nice nap!','I saw my uncle! He says duck!','*coughs up a feather*'],
 kill:['Next!','That one was mine!','Put it on the list!','And stay down!','Sorry! Not sorry!','Did everyone see that? EVERYONE?','Was that its leg or ours?','One less for supper!'],
 big:['That was the BIG one!','I would like to sit down now!','Somebody draw this!','Tell the bard I was taller!'],
