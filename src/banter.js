@@ -4,7 +4,7 @@
    Nothing is repeated until the rest of what could be said has had its turn; the order is remembered between visits. */
 const BD=[
 /* ---------- a new age, and the strong feeling of having done all this before ---------- */
-['belger','coyeen',['Have we met?','Every morning, Belger.','No. Before. Long before.','*Coyeen checks her pockets, just in case*'],'age'],
+['belger','coyeen',['Have we met?','Every morning, Belger.','No. Before. Long before.','*Coyeen checks his pockets, just in case*'],'age'],
 ['coyeen','belger',['I have stolen this exact spoon before.','That is not possible. It is a new spoon.','Then why do I know it squeaks?','*it squeaks*'],'age'],
 ['belger','vinarius',['I dreamed of this hall. The roof leaked by the third pillar.','*drip*','The bear remembers too.'],'age'],
 ['vinarius','belger',['The trees here are young.','So?','I remember them old.','*Belger looks at the saplings for a long time*'],'age'],
