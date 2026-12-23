@@ -298,6 +298,41 @@ Object.assign(QA,{guide:i=>{overlay(guideDom(+(i||0)))},gdone:()=>{G.gd=1;save()
    Lines go back and forth between the two. A line that starts with * is something they do.
    Nothing is repeated until the rest of what could be said has had its turn; the order is remembered between visits. */
 const BD=[
+/* ---------- a new age, and the strong feeling of having done all this before ---------- */
+['belger','coyeen',['Have we met?','Every morning, Belger.','No. Before. Long before.','*Coyeen checks her pockets, just in case*'],'age'],
+['coyeen','belger',['I have stolen this exact spoon before.','That is not possible. It is a new spoon.','Then why do I know it squeaks?','*it squeaks*'],'age'],
+['belger','vinarius',['I dreamed of this hall. The roof leaked by the third pillar.','*drip*','The bear remembers too.'],'age'],
+['vinarius','belger',['The trees here are young.','So?','I remember them old.','*Belger looks at the saplings for a long time*'],'age'],
+['mechy','belger',['I have already built this.','Built what?','Whatever I am about to build. I have the blueprints in my head and I do not remember drawing them.'],'age'],
+['belger','mechy',['Do your gadgets ever feel familiar?','Constantly. I keep reaching for a spanner I have not bought yet.'],'age'],
+['wynn','belger',['The arm went straight to the third drawer.','What is in the third drawer?','Nothing yet. It is waiting.'],'age'],
+['wynn','coyeen',['The pact says "again".','Again what?','Just "again". It is underlined twice.'],'age'],
+['coyeen','wynn',['Does the arm remember the last age?','It is sulking. So, yes.'],'age'],
+['vinarius','mechy',['Have you seen the bell?','I have heard it. In my sleep. Nine times.','*the cups on the table rattle, very slightly*'],'age'],
+['mechy','vinarius',['Statistically we cannot have done this before.','Statistics have never met a bell.'],'age'],
+['coyeen','vinarius',['I know where the secret door is.','There is no secret door in a new hall.','*Coyeen leans on a wall. It opens.*'],'age'],
+['phideus','belger',['You hold your shield too low.','You told me that already.','When?','I am not sure. But you did. And I fixed it. And then I forgot.'],'age'],
+['belger','phideus',['Lesson one again?','Lesson one is always again.','*writes "again" on his hand*'],'age'],
+['phideus','coyeen',['Forty-one fights I lost. Then I won one.','I know. You told me.','I have never told anyone that.','*long pause*'],'age'],
+['coyeen','phideus',['Teach me the disarm.','I taught you the disarm.','When?','Some other year. You were better at it then.'],'age'],
+['phideus','mechy',['I have a sense we were friends.','We are friends.','No, I mean we were friends BEFORE. Then we met. Then we were friends again.'],'age'],
+['vinarius','phideus',['Gerald has grown back.','Who is Gerald?','The moss. On Belger\'s shield. You have met him. Twice.'],'age'],
+['wynn','phideus',['Your goatee. I remember it shorter.','I have never trimmed it.','Then it remembers too.'],'age'],
+['belger','wynn',['Are we cursed?','Not cursed. Repeated. Different paperwork.'],'age'],
+['coyeen','mechy',['Bet you a gold piece the first gate is goblins.','*it is goblins*','How did you know?','How did YOU not?'],'age1'],
+['mechy','coyeen',['I found my old notes.','From when?','From now. They are in my handwriting and they warn me about a lich.'],'age1'],
+['belger','coyeen',['The banner has a star on it.','So someone did something great.','Was it us?','*nobody answers. Everybody looks at the star.*'],'age'],
+['vinarius','wynn',['Do you remember dying?','Which time?','*the fire goes quiet*'],'age3'],
+['mechy','phideus',['This is our third time through.','Fourth.','You counted?','I always count. Forty-one, remember?'],'age3'],
+['belger','coyeen',['Same gate. Same goblin. He waved at me.','Did you wave back?','It felt rude not to.'],'age3'],
+['coyeen','belger',['You are stronger than a new recruit should be.','I woke up knowing the weight of the hammer.','*lifts it with one hand. Looks at the hand.*'],'vet'],
+['phideus','belger',['Your stance. Where did you learn it?','From you.','I have not taught you yet.','You will. You did.'],'vet'],
+['belger','phideus',['The heir has her mother\'s swing.','I know. I trained her mother.','Did you?','Somebody did. It felt like me.'],'heir'],
+['coyeen','vinarius',['Everything costs more this age.','Everything pays more too.','Then why do my pockets feel lighter?','*looks at Coyeen\'s pockets. They are full of other people\'s things.*'],'iron'],
+['mechy','wynn',['The sky has opinions this age.','*thunder*','See?'],'storm'],
+['vinarius','belger',['Ash in the wind.','From what?','From last time.'],'ash'],
+['wynn','belger',['The graves are restless this age.','Ours?','Not yet. They are only practicing.'],'grave'],
+['coyeen','phideus',['Every boss has a crown this age.','Do they?','Metaphorically. I will steal one anyway.'],'crown'],
 /* Belger and Coyeen */
 ['belger','coyeen',['Where is my shield?','Define "my".','*points at the shield behind you*','Ah. That shield. I was guarding it.']],
 ['coyeen','belger',['I have never stolen from a friend.','You are wearing my belt.','I have never been CAUGHT stealing from a friend.']],
@@ -475,6 +510,17 @@ const BD=[
 ];
 /* said alone. the middle part is when it fits */
 const BS=[
+['belger','age','I knew which floorboard creaked before I stepped on it.'],['belger','age','*salutes a banner. Is not sure why. Salutes it again.*'],['belger','age','I have guarded this door before. I am almost certain the door remembers me.'],['belger','age1','The first gate. I know this one. I know the smell of it.'],['belger','age','Is it strange that I miss people I have never met?'],
+['coyeen','age','I already know where everything valuable is. That is not a skill. That is a haunting.'],['coyeen','age','*picks a lock before it is built*'],['coyeen','age','Deja vu is just your memory stealing from you. I respect it.'],['coyeen','age1','I have a strong feeling I owe somebody money. From a previous life.'],['coyeen','age','Same rivals. Same smug faces. New hats.'],
+['vinarius','age','The seasons turned all the way around and came back as the first one.'],['vinarius','age','Gerald has regrown. He looks at me as if we have been through something.'],['vinarius','age','The bear is calm. The bear has done this before.'],['vinarius','age1','Plant it again. It always comes up again.'],['vinarius','age3','I have stopped counting the ages. The rings in the trees count them for me.'],
+['mechy','age','I have a blueprint for a thing that does not exist yet, in my handwriting, with a coffee stain I have not spilled yet.'],['mechy','age','*opens a toolbox. Every tool is already exactly where she would have put it.*'],['mechy','age','If time is a loop, I would like to file a complaint with the engineer.'],['mechy','age1','I am going to build it better this time. Whatever it was.'],['mechy','age3','Loop number three. I brought a notebook. It already had notes in it.'],
+['wynn','age','The arm keeps pointing at doors before anyone knocks.'],['wynn','age','The pact was renewed. I do not remember signing. I remember the pen.'],['wynn','age1','Same hall. Same bell. Same feeling that something is reading over my shoulder.'],['wynn','age','*the arm writes "AGAIN" on the table, then rubs it out*'],['wynn','age3','Each age, the arm gets a little fonder of me. That is the worrying part.'],
+['phideus','age','Forty-one losses. Then a win. And now the count has started over, and I am oddly at peace with it.'],['phideus','age','Lesson one. Again. It is the most important lesson, so it is the one that comes back.'],['phideus','age','*rubs his bald head. Feels like he has done this exact thing, at this exact table.*'],['phideus','age1','I have taught this class before. Every face is new and I know all their mistakes.'],['phideus','age3','Third time around. I am getting the hang of losing slowly and winning once.'],
+['','age','Has anyone else seen that hallway before? In a dream?'],['','age','*stops halfway through a sentence, sure they have said it before*'],['','age','The old banner looks good on the new wall.'],['','age1','Strange. I knew the guildmaster\'s name before anybody told me.'],['','age','I keep reaching for a sword that is not mine.'],['','age','The bards are already singing about the last age. They got it wrong.'],
+['belger','vet','I came back stronger. I do not know where the strength was kept.'],['coyeen','vet','Same face, better tricks. I will take it.'],['vinarius','vet','The bear came back with me. The bear always comes back.'],['mechy','vet','My hands remember work my head forgot.'],['wynn','vet','I came back with my weapon. The arm came back with opinions.'],['phideus','vet','Forty-One came back with me. Of course it did.'],
+['','heir','My father talked about this hall. He never told me it would feel like home.'],['','heir','*holds the family weapon like it is still warm*'],['','heir','They say I swing like my mother. I have only seen her swing in stories.'],
+['','relic','The relic hums when nobody is looking. I looked.'],['','relic','We kept something from the last age. It keeps us, a little.'],
+['','iron','Everything is heavier this age. Even the soup.'],['','storm','The sky has been arguing with itself all week.'],['','ash','The ash gets into everything. Even the dreams.'],['','grave','The graveyard is very quiet. Too quiet. Polite, almost.'],['','crown','Every boss I see, I picture a crown on it. Then I picture taking it.'],
 ['belger','','I polished my shield. Then the table. Then I could not stop.'],['belger','','If anyone needs guarding, I am free until supper.'],['belger','','I apologized to the door. I was holding it too firmly.'],['belger','','*practices looking stern in a spoon*'],['belger','','Somebody should check on the horses. I will check on the horses.'],['belger','','I stood in front of a falling bookcase today. The books are fine.'],['belger','','The fire is warm. The door is watched. All is well.'],
 ['coyeen','','I did not take the silver spoon. It followed me.'],['coyeen','','*counts the gold. Counts it again. Whistles.*'],['coyeen','','Whoever locked the pantry: thank you for the puzzle.'],['coyeen','','I have a system. The system is luck.'],['coyeen','','If the guard captain asks, I was here all night. If he asks what night, all of them.'],['coyeen','','*rolls a six. Rolls a six. Puts the dice away before anyone asks.*'],['coyeen','','I have feet on this table because the table and I have an understanding.'],
 ['vinarius','','The floorboards remember being trees. They like you.'],['vinarius','','*feeds a crumb to something in his beard*'],['vinarius','','I planted a seed in the corner. Nobody sit there for forty years.'],['vinarius','','The bear wants to know who finished the honey.'],['vinarius','','I was asleep. The bear was listening.'],['vinarius','','This salad and I grew up together.'],['vinarius','','Hm. Rain by evening. My knee told me. My other knee disagrees.'],
@@ -643,10 +689,12 @@ const TK={n:0,m:{}};try{Object.assign(TK,JSON.parse(localStorage.getItem('raid_d
 const tkId=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 function tkPick(L,txt){if(!L.length)return null;const R=L.map(([x,w])=>{const k=tkId(txt(x));return{x,w,k,t:TK.m[k]||0}}),fresh=R.filter(r=>!r.t);let P=fresh.length?fresh:R.sort((a,b)=>a.t-b.t).slice(0,Math.max(1,Math.ceil(R.length*.3))),s=Math.random()*P.reduce((a,r)=>a+r.w,0),c=P[0];for(const r of P)if((s-=r.w)<=0){c=r;break}TK.m[c.k]=++TK.n;clearTimeout(TK.sv);TK.sv=setTimeout(()=>{try{localStorage.setItem('raid_dynasty_tk',JSON.stringify({n:TK.n,m:TK.m}))}catch(e){}},800);return c.x}
 const bIs=(q,h)=>!q||(q==='!sk'?!!h.sk:q==='!ret'?!h.sk&&(h.rz===1||h.tr==='returned'):q[0]==='@'?h.c===q.slice(1):q[0]==='~'?!h.sk&&h.sp===q.slice(1):q[0]==='#'?h.tr===q.slice(1):h.nk===q);
-const bWhen={inj:h=>h.inj>0,tired:h=>h.en<40&&!h.sk,low:h=>h.mo<35,high:h=>h.mo>78,won:()=>G.lr===1,lost:()=>G.lr>1,dead:()=>G.dead.length&&G.dead[0].sea===G.sea&&G.wk-G.dead[0].wk<3,poor:()=>G.gold<150,rich:()=>G.gold>5000,pet:()=>petL().length>0,late:()=>G.wk>=WEEKS-1,first:()=>G.wk===1};
-const bSolo=h=>tkPick(BS.filter(([q,w])=>bIs(q,h)&&(!w||bWhen[w](h))).map(x=>[x,x[0]?x[0][0]==='@'||x[0][0]==='~'?1.5:2.2:x[1]==='inj'||x[1]==='dead'?3:1.6]),x=>x[2]);
+const bVet=h=>(h.hist||[]).some(x=>/veteran of the last/.test(x));
+const bWhen={age:()=>ageN()>0,age1:()=>ageN()>0&&G.sea===1,age3:()=>ageN()>=2,vet:h=>ageN()>0&&bVet(h),heir:h=>ageN()>0&&(h.hist||[]).some(x=>/^Heir of /.test(x)),iron:()=>law('iron'),storm:()=>law('storm'),ash:()=>law('ash'),grave:()=>law('grave'),crown:()=>law('crown'),relic:()=>(G.arel||[]).length>0,inj:h=>h.inj>0,tired:h=>h.en<40&&!h.sk,low:h=>h.mo<35,high:h=>h.mo>78,won:()=>G.lr===1,lost:()=>G.lr>1,dead:()=>G.dead.length&&G.dead[0].sea===G.sea&&G.wk-G.dead[0].wk<3,poor:()=>G.gold<150,rich:()=>G.gold>5000,pet:()=>petL().length>0,late:()=>G.wk>=WEEKS-1,first:()=>G.wk===1};
+const BAGE=/^(age|age1|age3|vet|heir|iron|storm|ash|grave|crown|relic)$/;
+const bSolo=h=>tkPick(BS.filter(([q,w])=>bIs(q,h)&&(!w||bWhen[w](h))).map(x=>[x,BAGE.test(x[1]||'')?(G.sea===1?5:2.4)*(x[0]?1.3:1):x[0]?x[0][0]==='@'||x[0][0]==='~'?1.5:2.2:x[1]==='inj'||x[1]==='dead'?3:1.6]),x=>x[2]);
 /* two heroes out of a crowd, and what they have to say to each other */
-function bDuo(H){const L=[];for(const d of BD){const A=H.filter(h=>bIs(d[0],h)),P=[];for(const a of A)for(const b of H)if(a!==b&&bIs(d[1],b))P.push([a,b]);if(P.length)L.push([{d,P},(d[0]&&d[1]?3.2:d[0]||d[1]?1.7:1)])}const x=tkPick(L,x=>x.d[2][0]+x.d[2][1]);if(!x)return null;const[a,b]=x.P[Math.random()*x.P.length|0];return{a,b,L:x.d[2]}}
+function bDuo(H){const L=[];for(const d of BD){const pw=d[3]==='vet'||d[3]==='heir';if(d[3]&&!pw&&!bWhen[d[3]](H[0]))continue;const A=H.filter(h=>bIs(d[0],h)),P=[];for(const a of A)for(const b of H)if(a!==b&&bIs(d[1],b)&&(!pw||bWhen[d[3]](b)))P.push([a,b]);if(P.length)L.push([{d,P},(d[0]&&d[1]?3.2:d[0]||d[1]?1.7:1)*(d[3]?G.sea===1?2.6:1.4:1)])}const x=tkPick(L,x=>x.d[2][0]+x.d[2][1]);if(!x)return null;const[a,b]=x.P[Math.random()*x.P.length|0];return{a,b,L:x.d[2]}}
 const bFed=(h,k)=>tkPick([...(h.sk?BK.sk.map(x=>[x,4]):[]),...(BK[h.nk]&&KIT[k][3]==='f'?BK[h.nk].map(x=>[x,2.5]):[]),...BK[k].map(x=>[x,1])],x=>x+k);
 const bAct=t=>/^\*[^*]*\*$/.test(t),bTxt=t=>bAct(t)?t.slice(1,-1):t.replace(/\*([^*]+)\*/g,'($1)'),bLen=t=>Math.max(2.1,Math.min(5.4,1.3+t.length*.052));
 /* ---------- shouted over the noise ---------- */
