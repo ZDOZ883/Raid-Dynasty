@@ -90,7 +90,29 @@ def cmimic(b,pose):
     b.root.scale=(.82,)*3;mimic(b,pose)
     for i,(x,y) in enumerate(((-.36,-.24),(.36,-.24),(-.36,.24),(.36,.24))):u=.12 if pose=='walkA' and i in(0,3) or pose=='walkB' and i in(1,2) else 0;b.ball((x,y,.02+u),(.13,.17,.09),M('#5a3018',0,.7))
     b.ball((.42,-.4,.62),(.1,.06,.07),M('#c93f2b',0,.6));b.ball((.62,-.4,.62),(.1,.06,.07),M('#c93f2b',0,.6));b.ball((.52,-.43,.62),.05,M('#a8301f'))
-COMP=dict(cjelly=cjelly,cwolf=cwolf,cowl=cowl,cdrake=cdrake,cgriff=cgriff,cuni=cuni,csprout=csprout,cwisp=cwisp,cmimic=cmimic)
+def cstorm(b,pose):
+    """a small, grumpy-cute thundercloud: puffs of grey-white cloud, a sleepy face, a lightning-bolt tail"""
+    W=pose[:4]=='walk';ph=m.PH[0] if W else 0;sw=math.sin(2*math.pi*ph) if W else 0;bob=abs(math.cos(2*math.pi*ph))*.1 if W else 0
+    z={'wind':.12,'hit':.04,'rec':.06}.get(pose,.06)+bob;c=V((sw*.12,0,1.05+z));dark=pose=='wind'
+    CL=M('#6c7594' if dark else '#aab4cc',0,.7);CS=M('#59617e' if dark else '#7f89a8',0,.7)
+    for (x,y,zz,r) in [(0,0,0,.42),(-.36,.05,-.06,.3),(.36,.05,-.06,.3),(-.2,.05,.24,.28),(.2,.08,.22,.3),(0,.12,.3,.26),(-.52,.1,-.16,.2),(.52,.1,-.16,.2),(0,.2,-.18,.36)]:
+        b.ball(c+V((x,y,zz)),(r,r*.9,r*.85),CL if zz>-.1 else CS)
+    eyes(b,c+V((0,0,.02)),.4,'#2a2f45',.14,.08,0,.0,-.99)
+    b.path([c+V((-.07,-.41,-.1)),c+V((0,-.425,-.14)),c+V((.07,-.41,-.1))],.016,.016,M('#2a2f45',0,.4))
+    for s_ in(-1,1):b.ball(c+V((s_*.24,-.34,-.08)),(.06,.03,.035),M('#ff9ab0',0,.6,.3))
+    Y=M('#ffd84a',0,.3,3 if pose!='hit' else 8)
+    k=.06*sw
+    P=[c+V((.05,.3,-.42)),c+V((.24+k,.3,-.6)),c+V((.02+k,.3,-.62)),c+V((.2+k,.3,-.9))]
+    for i in range(3):b.path([P[i],P[i+1]],.05-.012*i,.04-.012*i,Y)
+    if W:
+        for i in range(3):q=(ph+i/3)%1;b.ball(c+V((-.25+i*.25,-.05,-.45-q*.5)),(.025,.025,.045),M('#8fd0ff',0,.2,1.5))
+    if pose=='hit':
+        for i in range(6):a=i*1.05;x0=.6*math.cos(a);z0=.45*math.sin(a)
+        for i in range(6):
+            a=i*1.05;p0=c+V((.55*math.cos(a),-.1,.4*math.sin(a)));p1=p0+V((.22*math.cos(a+.6),-.05,.22*math.sin(a+.6)));p2=p1+V((.2*math.cos(a-.5),0,.2*math.sin(a-.5)))
+            b.path([p0,p1,p2],.025,.015,M('#fff3a0',0,.3,9))
+    if dark:b.tor(c+V((0,0,-.05)),.7,.02,M('#ffe08a',0,.3,6),rot=(0,0,0))
+COMP=dict(cstorm=cstorm,cjelly=cjelly,cwolf=cwolf,cowl=cowl,cdrake=cdrake,cgriff=cgriff,cuni=cuni,csprout=csprout,cwisp=cwisp,cmimic=cmimic)
 ALLM.update(COMP)
 if __name__=='__main__':
     O='/tmp/cm';os.makedirs(O,exist_ok=True);reset();setup(240,240,24);sc=bpy.context.scene;sc.render.threads_mode='FIXED';sc.render.threads=1;sc.view_settings.exposure=.35
